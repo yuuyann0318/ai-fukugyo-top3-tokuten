@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI×自動化 副業TOP3 | 無料特典</title>
+<style>
+:root{
+  --ink:#1c1917;
+  --ink2:#57534e;
+  --bg:#fffdf9;
+  --card:#ffffff;
+  --line:#e7e5e4;
+  /* 色はトピック固定（順位が変わっても色は変えない） */
+  --cv-vivid:#ff6b35; --cv-text:#b93a10; --cv-soft:#fff0e8;
+  --mn-vivid:#e91e8c; --mn-text:#c0107a; --mn-soft:#fdeaf4;
+  --nt-vivid:#0d9488; --nt-text:#0f766e; --nt-soft:#e6f6f3;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --r-sm:8px; --r-md:14px; --r-lg:20px;
+  --font-body:"Hiragino Sans","Hiragino Kaku Gothic ProN",-apple-system,BlinkMacSystemFont,"Segoe UI",Meiryo,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:16px; line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;}
+.page{max-width:760px; margin:0 auto; padding:0 var(--s4) var(--s8);}
+h1,h2,h3{line-height:1.4; margin:0;}
+h1{font-size:30px; font-weight:800;}
+@media (min-width:600px){ h1{font-size:34px;} }
+h2{font-size:24px; font-weight:800;}
+h3{font-size:18px; font-weight:700;}
+p{margin:0 0 var(--s4);}
+ul,ol{margin:0 0 var(--s4); padding-left:1.3em;}
+li{margin-bottom:var(--s2);}
+small,.note{font-size:13px; color:var(--ink2);}
+
+/* ---------- badge ---------- */
+.badge{
+  display:inline-block; background:var(--ink); color:var(--card);
+  font-size:13px; font-weight:700; padding:var(--s1) var(--s3);
+  border-radius:999px; letter-spacing:.05em;
+}
+
+/* ---------- hero ---------- */
+.hero{
+  background:linear-gradient(135deg, var(--cv-vivid), var(--nt-vivid) 55%, var(--mn-vivid));
+  padding:var(--s7) var(--s4) var(--s6); margin:0 0 var(--s6);
+  border-radius:0 0 var(--r-lg) var(--r-lg);
+}
+.hero-inner{max-width:760px; margin:0 auto;}
+.hero h1{color:var(--card); margin-top:var(--s4);}
+.hero-lead{color:var(--card); font-size:17px; margin-top:var(--s4); font-weight:500;}
+.hero-meta{color:var(--card); font-size:13px; margin-top:var(--s3); font-weight:700; opacity:.95;}
+.hero-points{list-style:none; padding:0; margin:var(--s6) 0 0; display:grid; gap:var(--s3);}
+.hero-points li{
+  background:var(--card); border:2.5px solid var(--ink); border-radius:var(--r-md);
+  box-shadow:4px 4px 0 var(--ink); padding:var(--s4); margin:0;
+  font-size:15px; font-weight:600; color:var(--ink); display:flex; gap:var(--s3); align-items:center;
+}
+.hero-points .num{
+  flex:0 0 auto; width:28px; height:28px; border-radius:50%; background:var(--ink); color:var(--card);
+  font-size:14px; font-weight:800; display:flex; align-items:center; justify-content:center;
+}
+
+/* ---------- toc ---------- */
+.toc{
+  background:var(--card); border:2.5px solid var(--ink); border-radius:var(--r-md);
+  box-shadow:4px 4px 0 var(--ink); padding:var(--s5); margin:0 0 var(--s7);
+}
+.toc h2{font-size:18px; margin-bottom:var(--s3);}
+.toc ol{list-style:none; padding:0; margin:0; display:grid; gap:var(--s2);}
+.toc a{
+  display:block; color:var(--ink); text-decoration:none; font-weight:700; font-size:15px;
+  padding:var(--s2) var(--s3); border-radius:var(--r-sm); border:2px solid transparent;
+}
+.toc a:hover{border-color:var(--ink); transform:translate(1px,1px);}
+
+/* ---------- section head ---------- */
+section{margin:0 0 var(--s8); scroll-margin-top:var(--s4);}
+.sec-head{display:flex; align-items:center; gap:var(--s3); margin-bottom:var(--s5);}
+.sec-head .chip{
+  flex:0 0 auto; width:40px; height:40px; border-radius:50%; border:2.5px solid var(--ink);
+  display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:800; background:var(--card);
+}
+.sec-head h2{border-bottom:4px solid var(--ink); padding-bottom:var(--s2); flex:1 1 auto; min-width:0; overflow-wrap:anywhere;}
+.topic-cv .sec-head h2{border-color:var(--cv-vivid);}
+.topic-nt .sec-head h2{border-color:var(--nt-vivid);}
+.topic-mn .sec-head h2{border-color:var(--mn-vivid);}
+.rank-medal{width:52px; height:60px; flex:0 0 auto;}
+
+/* ---------- card / grid ---------- */
+.card-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s4); margin:0 0 var(--s5);}
+@media (max-width:600px){ .card-grid{grid-template-columns:1fr;} }
+.card{
+  background:var(--card); border:2.5px solid var(--ink); border-radius:var(--r-md);
+  box-shadow:4px 4px 0 var(--ink); padding:var(--s4) var(--s5);
+}
+.card h3{margin-bottom:var(--s2); font-size:16px;}
+.card p{margin-bottom:0; font-size:14px; color:var(--ink2);}
+.topic-cv .card{background:var(--cv-soft); border-color:var(--cv-vivid);}
+.topic-nt .card{background:var(--nt-soft); border-color:var(--nt-vivid);}
+.topic-mn .card{background:var(--mn-soft); border-color:var(--mn-vivid);}
+
+/* ---------- compare table ---------- */
+.table-wrap{overflow-x:auto; margin:0 0 var(--s5); border:2.5px solid var(--ink); border-radius:var(--r-md); box-shadow:4px 4px 0 var(--ink);}
+table.compare{border-collapse:collapse; width:100%; min-width:480px; background:var(--card);}
+table.compare th,table.compare td{
+  border-bottom:1px solid var(--line); padding:var(--s3) var(--s4); text-align:left; font-size:14px; vertical-align:top; white-space:nowrap;
+}
+table.compare thead th{background:var(--ink); color:var(--card); font-size:14px; font-weight:800;}
+table.compare tbody th{font-weight:700; background:var(--bg);}
+table.compare tr:last-child td,table.compare tr:last-child th{border-bottom:none;}
+
+/* ---------- checklist ---------- */
+.checklist{list-style:none; margin:0 0 var(--s5); padding:0; display:grid; gap:var(--s2);}
+.checklist li{
+  display:flex; align-items:center; gap:var(--s3); background:var(--card);
+  border:2px solid var(--line); border-radius:var(--r-sm); padding:var(--s3) var(--s4); font-size:15px;
+}
+.checklist svg{flex:0 0 auto; width:22px; height:22px;}
+
+/* ---------- prompt-fold ---------- */
+.prompt-fold{background:var(--ink); color:var(--card); border-radius:var(--r-md); margin:var(--s4) 0 var(--s5); box-shadow:4px 4px 0 var(--line); overflow:hidden;}
+.prompt-fold summary{cursor:pointer; list-style:none; padding:var(--s4) var(--s5); font-weight:700; font-size:14px; display:flex; align-items:center; gap:var(--s2);}
+.prompt-fold summary::-webkit-details-marker{display:none;}
+.prompt-fold summary::before{content:"▶"; font-size:12px;}
+.prompt-fold[open] summary::before{content:"▼";}
+.prompt-fold-body{padding:0 var(--s5) var(--s5);}
+.prompt-fold-body pre{margin:0; white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; line-height:1.7;}
+
+/* ---------- caution ---------- */
+.caution{background:var(--card); border:2.5px solid var(--ink); border-radius:var(--r-md); padding:var(--s5); margin:0 0 var(--s5);}
+.caution .head{display:flex; align-items:center; gap:var(--s2); font-weight:800; font-size:16px; margin-bottom:var(--s3);}
+.caution .head svg{width:22px; height:22px;}
+.caution ul{margin:0; padding-left:1.2em;}
+.caution li{font-size:14px; color:var(--ink2);}
+
+/* ---------- faq ---------- */
+.faq-item{background:var(--card); border:2px solid var(--line); border-radius:var(--r-md); margin-bottom:var(--s3); overflow:hidden;}
+.faq-item summary{cursor:pointer; list-style:none; padding:var(--s4) var(--s5); font-weight:700; font-size:15px; display:flex; justify-content:space-between; align-items:center; gap:var(--s3);}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item summary .icon{flex:0 0 auto; width:24px; height:24px; border-radius:50%; border:2px solid var(--ink); display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:800;}
+.faq-item[open] summary .icon{background:var(--ink); color:var(--card);}
+.faq-item .a{padding:0 var(--s5) var(--s4); font-size:15px; color:var(--ink2);}
+
+/* ---------- cta ---------- */
+.cta-box{
+  background:var(--card);
+  border:2.5px solid var(--ink); border-radius:var(--r-lg); box-shadow:6px 6px 0 var(--ink);
+  padding:var(--s6) var(--s5); text-align:center;
+}
+.cta-box h2{margin-bottom:var(--s3);}
+.cta-box p{color:var(--ink2); margin-bottom:0;}
+
+/* ---------- fig (SVG diagrams) ---------- */
+figure.fig{margin:var(--s6) auto; max-width:920px;}
+figure.fig svg{width:100%; height:auto; display:block; background:var(--card); border:2.5px solid var(--ink); border-radius:var(--r-md);}
+figure.fig figcaption{text-align:center; font-size:13px; color:var(--ink2); margin-top:var(--s3); font-weight:600;}
+figure.zakkuri{border-top:4px dashed var(--line); padding-top:var(--s4);}
+figure.step-sugoroku svg{background:var(--bg);}
+figure.podium svg{background:var(--card);}
+.svg-label{font-family:var(--font-body); font-size:13px; fill:var(--ink);}
+.svg-label-sm{font-family:var(--font-body); font-size:12px; fill:var(--ink2);}
+.svg-label-lg{font-family:var(--font-body); font-size:14px; font-weight:700; fill:var(--ink);}
+.svg-label-onink{font-family:var(--font-body); font-size:16px; font-weight:800; fill:var(--card);}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0; transform:translateY(12px); transition:opacity .5s ease, transform .5s ease;}
+.reveal.is-visible{opacity:1; transform:translateY(0);}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  .reveal{transition:none; opacity:1; transform:none;}
+}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-inner">
+    <span class="badge">無料特典</span>
+    <h1 id="hero">AI×自動化 副業TOP3</h1>
+    <p class="hero-lead">AIと自動化を組み合わせた副業を、図でやさしく解説します。今日から一歩をふみ出せる内容です。</p>
+    <p class="hero-meta">読む目安: 約8分</p>
+    <ul class="hero-points">
+      <li><span class="num">1</span><span>AIに仕事を任せる考え方</span></li>
+      <li><span class="num">2</span><span>副業TOP3のはじめ方</span></li>
+      <li><span class="num">3</span><span>自分に合う副業の見つけ方</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="page">
+
+<nav class="toc reveal">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#intro">1. はじめに</a></li>
+    <li><a href="#overview">2. TOP3発表の前に</a></li>
+    <li><a href="#no3">3. 第3位 ChatGPT×Canva</a></li>
+    <li><a href="#no2">4. 第2位 AI×note</a></li>
+    <li><a href="#no1">5. 第1位 Instagram×Manus AI</a></li>
+    <li><a href="#which">6. あなたはどれから?</a></li>
+    <li><a href="#roadmap">7. 育てる近道マップ</a></li>
+    <li><a href="#faq">8. よくある質問</a></li>
+    <li><a href="#outro">9. 注意とおやくそく</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<!-- intro -->
+<!-- ============================================================ -->
+<section id="intro">
+  <div class="sec-head reveal">
+    <span class="chip">1</span>
+    <h2>はじめに</h2>
+  </div>
+  <p>がんばった分だけ稼ぐ働き方と、仕組みが働いてくれる働き方があります。後者の方が、あとがラクになります。</p>
+
+  <figure class="fig reveal">
+    <svg viewBox="0 0 600 260" role="img" aria-labelledby="fig1-title">
+      <title id="fig1-title">がんばる働き方と仕組みが働く働き方の伸び方をくらべた図</title>
+      <line x1="60" y1="220" x2="560" y2="220" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"></line>
+      <line x1="60" y1="220" x2="60" y2="40" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"></line>
+      <text x="310" y="248" text-anchor="middle" class="svg-label-lg">時間</text>
+      <text x="30" y="45" text-anchor="middle" class="svg-label-lg" transform="rotate(-90 30 45)">収入</text>
+      <path d="M60,200 C 140,175 240,165 340,160 C 430,156 500,153 550,150" fill="none" stroke="var(--ink2)" stroke-width="2.5" stroke-linecap="round"></path>
+      <text x="380" y="140" class="svg-label" fill="var(--ink2)">がんばる働き方</text>
+      <path d="M60,210 C 170,205 250,180 320,150 C 400,115 460,70 550,45" fill="none" stroke="var(--cv-vivid)" stroke-width="3" stroke-linecap="round"></path>
+      <text x="360" y="90" class="svg-label-lg" fill="var(--cv-text)">仕組みが働く働き方</text>
+      <circle cx="550" cy="150" r="5" fill="var(--ink2)"></circle>
+      <circle cx="550" cy="45" r="5" fill="var(--cv-vivid)"></circle>
+    </svg>
+    <figcaption>図1: 2つの働き方をくらべた図</figcaption>
+  </figure>
+
+  <figure class="fig reveal">
+    <svg viewBox="0 0 600 240" role="img" aria-labelledby="fig2-title">
+      <title id="fig2-title">3つの副業に共通する3つのルールを示す図</title>
+      <rect x="20" y="30" width="170" height="180" rx="14" fill="var(--cv-soft)" stroke="var(--cv-vivid)" stroke-width="2.5"></rect>
+      <circle cx="105" cy="90" r="28" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"></circle>
+      <path d="M92,90 L101,100 L120,78" fill="none" stroke="var(--cv-vivid)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      <text x="105" y="150" text-anchor="middle" class="svg-label-lg">AIに任せる</text>
+      <text x="105" y="172" text-anchor="middle" class="svg-label-sm">考える所を一緒に</text>
+
+      <rect x="215" y="30" width="170" height="180" rx="14" fill="var(--nt-soft)" stroke="var(--nt-vivid)" stroke-width="2.5"></rect>
+      <circle cx="300" cy="90" r="28" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"></circle>
+      <circle cx="300" cy="90" r="10" fill="none" stroke="var(--nt-vivid)" stroke-width="3"></circle>
+      <circle cx="300" cy="76" r="3" fill="var(--nt-vivid)"></circle>
+      <circle cx="313" cy="97" r="3" fill="var(--nt-vivid)"></circle>
+      <circle cx="287" cy="97" r="3" fill="var(--nt-vivid)"></circle>
+      <text x="300" y="150" text-anchor="middle" class="svg-label-lg">仕組みを作る</text>
+      <text x="300" y="172" text-anchor="middle" class="svg-label-sm">同じやり方を使う</text>
+
+      <rect x="410" y="30" width="170" height="180" rx="14" fill="var(--mn-soft)" stroke="var(--mn-vivid)" stroke-width="2.5"></rect>
+      <rect x="475" y="70" width="40" height="16" rx="4" fill="none" stroke="var(--mn-vivid)" stroke-width="3"></rect>
+      <rect x="475" y="90" width="40" height="16" rx="4" fill="none" stroke="var(--mn-vivid)" stroke-width="3"></rect>
+      <rect x="475" y="110" width="40" height="16" rx="4" fill="var(--mn-vivid)"></rect>
+      <text x="495" y="150" text-anchor="middle" class="svg-label-lg">ためていく</text>
+      <text x="495" y="172" text-anchor="middle" class="svg-label-sm">作った物を残す</text>
+    </svg>
+    <figcaption>図2: 3つに共通する3つのルール</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ -->
+<!-- overview -->
+<!-- ============================================================ -->
+<section id="overview">
+  <div class="sec-head reveal">
+    <span class="chip">2</span>
+    <h2>TOP3発表の前に</h2>
+  </div>
+  <p>3つとも、AIに仕事を手伝ってもらう副業です。まずは全体をながめてみましょう。</p>
+
+  <figure class="fig podium reveal">
+    <svg viewBox="0 0 600 300" role="img" aria-labelledby="fig3-title">
+      <title id="fig3-title">3位から1位への表彰台。カウントダウンで発表する予告の図</title>
+      <line x1="40" y1="250" x2="560" y2="250" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"></line>
+
+      <rect x="70" y="170" width="140" height="80" rx="10" fill="var(--cv-soft)" stroke="var(--cv-vivid)" stroke-width="2.5"></rect>
+      <text x="140" y="150" text-anchor="middle" class="svg-label-lg" fill="var(--cv-text)">3位</text>
+      <text x="140" y="215" text-anchor="middle" class="svg-label">Canva</text>
+
+      <rect x="230" y="120" width="140" height="130" rx="10" fill="var(--nt-soft)" stroke="var(--nt-vivid)" stroke-width="2.5"></rect>
+      <text x="300" y="100" text-anchor="middle" class="svg-label-lg" fill="var(--nt-text)">2位</text>
+      <text x="300" y="190" text-anchor="middle" class="svg-label">note</text>
+
+      <rect x="390" y="60" width="140" height="190" rx="10" fill="var(--mn-soft)" stroke="var(--mn-vivid)" stroke-width="2.5"></rect>
+      <text x="460" y="40" text-anchor="middle" class="svg-label-lg" fill="var(--mn-text)">1位</text>
+      <text x="460" y="160" text-anchor="middle" class="svg-label">Manus AI</text>
+
+      <text x="300" y="285" text-anchor="middle" class="svg-label-sm">左から右へ、カウントダウンで発表します</text>
+    </svg>
+    <figcaption>図3: 3位→2位→1位の順で発表します</figcaption>
+  </figure>
+
+  <figure class="fig reveal">
+    <svg viewBox="0 0 600 340" role="img" aria-labelledby="fig4-title">
+      <title id="fig4-title">はじめやすさと自動化パワーの2軸に3つを配置した図</title>
+      <line x1="300" y1="30" x2="300" y2="300" stroke="var(--line)" stroke-width="2"></line>
+      <line x1="60" y1="165" x2="560" y2="165" stroke="var(--line)" stroke-width="2"></line>
+      <text x="300" y="22" text-anchor="middle" class="svg-label-lg">自動化パワー高い</text>
+      <text x="300" y="320" text-anchor="middle" class="svg-label-lg">はじめやすい</text>
+      <text x="65" y="160" text-anchor="start" class="svg-label-sm">はじめやすさ低い</text>
+
+      <circle cx="440" cy="225" r="34" fill="var(--cv-soft)" stroke="var(--cv-vivid)" stroke-width="2.5"></circle>
+      <text x="440" y="221" text-anchor="middle" class="svg-label-lg" fill="var(--cv-text)">3位</text>
+      <text x="440" y="239" text-anchor="middle" class="svg-label-sm">Canva</text>
+
+      <circle cx="300" cy="165" r="34" fill="var(--nt-soft)" stroke="var(--nt-vivid)" stroke-width="2.5"></circle>
+      <text x="300" y="161" text-anchor="middle" class="svg-label-lg" fill="var(--nt-text)">2位</text>
+      <text x="300" y="179" text-anchor="middle" class="svg-label-sm">note</text>
+
+      <circle cx="170" cy="95" r="34" fill="var(--mn-soft)" stroke="var(--mn-vivid)" stroke-width="2.5"></circle>
+      <text x="170" y="91" text-anchor="middle" class="svg-label-lg" fill="var(--mn-text)">1位</text>
+      <text x="170" y="109" text-anchor="middle" class="svg-label-sm">Manus</text>
+    </svg>
+    <figcaption>図4: はじめやすさと自動化パワーの図</figcaption>
+  </figure>
+
+  <p class="note">（3位=ChatGPT×Canva／2位=AI×note／1位=Instagram×Manus AI）</p>
+  <div class="table-wrap reveal">
+    <table class="compare">
+      <thead><tr><th>項目</th><th>3位</th><th>2位</th><th>1位</th></tr></thead>
+      <tbody>
+        <tr><th>初期費用</th><td>ほぼ0円</td><td>ほぼ0円</td><td>ほぼ0円</td></tr>
+        <tr><th>むずかしさ</th><td>かんたん</td><td>ふつう</td><td>すこし大変</td></tr>
+        <tr><th>自動化パワー</th><td>★</td><td>★★</td><td>★★★</td></tr>
+        <tr><th>こんな人に</th><td>早く作りたい人</td><td>書くのが好きな人</td><td>発信が好きな人</td></tr>
+        <tr><th>はじめやすさ</th><td>1番</td><td>2番</td><td>3番</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- no3: 第3位 ChatGPT×Canva -->
+<!-- ============================================================ -->
+<section id="no3" class="topic-cv">
+  <div class="sec-head reveal">
+    <svg class="rank-medal" viewBox="0 0 60 70" role="img" aria-label="3位メダル">
+      <title>3位メダル（Canva色）</title>
+      <path d="M18,34 L14,64 L30,54 L46,64 L42,34 Z" fill="var(--cv-vivid)" stroke="var(--ink)" stroke-width="2"></path>
+      <circle cx="30" cy="26" r="24" fill="var(--cv-vivid)" stroke="var(--ink)" stroke-width="2.5"></circle>
+      <circle cx="30" cy="26" r="15" fill="var(--ink)"></circle>
+      <text x="30" y="32" text-anchor="middle" class="svg-label-onink" font-size="18">3</text>
+    </svg>
+    <h2>第3位 AI×ChatGPT×Canva（画像はんばい）</h2>
+  </div>
+
+  <p>いちばん早く形になります。ただし1つの金額は小さめです。</p>
+
+  <h3>ざっくりいうと</h3>
+  <figure class="fig zakkuri reveal">
+    <svg viewBox="0 0 600 220" role="img" aria-labelledby="fig5-title">
+      <title id="fig5-title">ChatGPTがアイデア、Canvaがデザイン、あなたが売る、の3コマ図</title>
+      <rect x="20" y="40" width="170" height="140" rx="14" fill="var(--cv-soft)" stroke="var(--cv-vivid)" stroke-width="2.5"></rect>
+      <text x="105" y="100" text-anchor="middle" class="svg-label-lg" fill="var(--cv-text)">ChatGPT</text>
+      <text x="105" y="122" text-anchor="middle" class="svg-label-sm">アイデアと言葉</text>
+      <text x="215" y="118" class="svg-label-lg">→</text>
+      <rect x="245" y="40" width="170" height="140" rx="14" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="330" y="100" text-anchor="middle" class="svg-label-lg">Canva</text>
+      <text x="330" y="122" text-anchor="middle" class="svg-label-sm">デザインにする</text>
+      <text x="440" y="118" class="svg-label-lg">→</text>
+      <rect x="470" y="40" width="110" height="140" rx="14" fill="var(--cv-soft)" stroke="var(--cv-vivid)" stroke-width="2.5"></rect>
+      <text x="525" y="100" text-anchor="middle" class="svg-label-lg" fill="var(--cv-text)">あなた</text>
+      <text x="525" y="122" text-anchor="middle" class="svg-label-sm">ならべて売る</text>
+    </svg>
+    <figcaption>図5: 3位のざっくりした流れ</figcaption>
+  </figure>
+
+  <h3>こんな流れ</h3>
+  <figure class="fig reveal">
+    <svg viewBox="0 0 600 220" role="img" aria-labelledby="fig6-title">
+      <title id="fig6-title">ChatGPTとCanvaと売り場がつながる連携フロー図</title>
+      <defs><marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--ink)"></path></marker></defs>
+      <rect x="20" y="70" width="160" height="100" rx="14" fill="var(--cv-soft)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="100" y="112" text-anchor="middle" class="svg-label-lg" fill="var(--cv-text)">ChatGPT</text>
+      <text x="100" y="134" text-anchor="middle" class="svg-label-sm">アイデア出し</text>
+      <path d="M185,120 L235,120" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a6)"></path>
+      <rect x="240" y="70" width="160" height="100" rx="14" fill="var(--cv-soft)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="320" y="112" text-anchor="middle" class="svg-label-lg" fill="var(--cv-text)">Canva</text>
+      <text x="320" y="134" text-anchor="middle" class="svg-label-sm">形にする</text>
+      <path d="M405,120 L455,120" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a6)"></path>
+      <rect x="460" y="55" width="120" height="130" rx="14" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="520" y="100" text-anchor="middle" class="svg-label-lg">売り場</text>
+      <text x="520" y="122" text-anchor="middle" class="svg-label-sm">ココナラ</text>
+      <text x="520" y="142" text-anchor="middle" class="svg-label-sm">BOOTH</text>
+    </svg>
+    <figcaption>図6: ChatGPTとCanvaがつながる図</figcaption>
+  </figure>
+
+  <h3>はじめの5歩</h3>
+  <figure class="fig step-sugoroku reveal">
+    <svg viewBox="0 0 600 200" role="img" aria-labelledby="fig7-title">
+      <title id="fig7-title">3位のはじめかたを5マスのすごろくで示す図</title>
+      <path d="M60,150 Q140,90 220,150 T380,150 T540,150" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"></path>
+      <g>
+        <circle cx="60" cy="150" r="30" fill="var(--cv-soft)" stroke="var(--ink)" stroke-width="2.5"></circle>
+        <text x="60" y="146" text-anchor="middle" class="svg-label-lg" fill="var(--cv-text)">①</text>
+        <text x="60" y="164" text-anchor="middle" class="svg-label-sm">きく</text>
+      </g>
+      <g>
+        <circle cx="195" cy="90" r="30" fill="var(--cv-soft)" stroke="var(--ink)" stroke-width="2.5"></circle>
+        <text x="195" y="86" text-anchor="middle" class="svg-label-lg" fill="var(--cv-text)">②</text>
+        <text x="195" y="104" text-anchor="middle" class="svg-label-sm">もらう</text>
+      </g>
+      <g>
+        <circle cx="330" cy="150" r="30" fill="var(--cv-soft)" stroke="var(--ink)" stroke-width="2.5"></circle>
+        <text x="330" y="146" text-anchor="middle" class="svg-label-lg" fill="var(--cv-text)">③</text>
+        <text x="330" y="164" text-anchor="middle" class="svg-label-sm">つくる</text>
+      </g>
+      <g>
+        <circle cx="465" cy="90" r="30" fill="var(--cv-soft)" stroke="var(--ink)" stroke-width="2.5"></circle>
+        <text x="465" y="86" text-anchor="middle" class="svg-label-lg" fill="var(--cv-text)">④</text>
+        <text x="465" y="104" text-anchor="middle" class="svg-label-sm">だす</text>
+      </g>
+      <g>
+        <circle cx="540" cy="150" r="40" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.5"></circle>
+        <text x="540" y="145" text-anchor="middle" class="svg-label-onink" font-size="16">⑤</text>
+        <text x="540" y="164" text-anchor="middle" class="svg-label-onink" font-size="16">くり返す</text>
+      </g>
+    </svg>
+    <figcaption>図7: 3位のはじめの5歩</figcaption>
+  </figure>
+
+  <details class="prompt-fold">
+    <summary>①ChatGPTに聞く言葉はこちら（コピペOK）</summary>
+    <div class="prompt-fold-body">
+      <pre>Canvaのテンプレとして売りやすい画像商品のジャンルを
+10個、対象読者と価格帯の目安つきで表にしてください。
+初心者の私でも作れる、シンプルなデザインを優先してください。</pre>
+    </div>
+  </details>
+
+  <h3>お金の入り方</h3>
+  <figure class="fig reveal">
+    <svg viewBox="0 0 600 220" role="img" aria-labelledby="fig8-title">
+      <title id="fig8-title">作品がたまるほど売り場が育つようすを示す図</title>
+      <line x1="50" y1="190" x2="560" y2="190" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"></line>
+      <text x="300" y="215" text-anchor="middle" class="svg-label-lg">作った作品の数</text>
+      <rect x="80" y="160" width="50" height="30" rx="6" fill="var(--cv-soft)" stroke="var(--cv-vivid)" stroke-width="2.5"></rect>
+      <rect x="170" y="130" width="50" height="60" rx="6" fill="var(--cv-soft)" stroke="var(--cv-vivid)" stroke-width="2.5"></rect>
+      <rect x="260" y="100" width="50" height="90" rx="6" fill="var(--cv-soft)" stroke="var(--cv-vivid)" stroke-width="2.5"></rect>
+      <rect x="350" y="65" width="50" height="125" rx="6" fill="var(--cv-vivid)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <rect x="440" y="30" width="50" height="160" rx="6" fill="var(--cv-vivid)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="465" y="18" text-anchor="middle" class="svg-label-lg" fill="var(--cv-text)">売り場が育つ</text>
+    </svg>
+    <figcaption>図8: 作品がたまるほど売り場が育つ図</figcaption>
+  </figure>
+
+  <h3>つまずきポイント</h3>
+  <div class="card-grid reveal">
+    <div class="card"><h3>センスは不要</h3><p>型を使うので大じょうぶです。</p></div>
+    <div class="card"><h3>Canvaのルール</h3><p>商用利用の範囲を確認します。</p></div>
+    <div class="card"><h3>値段のつけ方</h3><p>はじめは相場に合わせます。</p></div>
+  </div>
+
+  <h3>はじめの一歩チェック</h3>
+  <ul class="checklist">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--cv-vivid)" stroke-width="2.5"></circle><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--cv-vivid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>ChatGPTを準備した</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--cv-vivid)" stroke-width="2.5"></circle><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--cv-vivid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>Canvaを準備した</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--cv-vivid)" stroke-width="2.5"></circle><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--cv-vivid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>売る物を決めた</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--cv-vivid)" stroke-width="2.5"></circle><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--cv-vivid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>売り場を決めた</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--cv-vivid)" stroke-width="2.5"></circle><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--cv-vivid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>商用ルールを見た</li>
+  </ul>
+  <p class="note">※成果を保証するものではありません。収益には個人差があります。</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- no2: 第2位 AI×note -->
+<!-- ============================================================ -->
+<section id="no2" class="topic-nt">
+  <div class="sec-head reveal">
+    <svg class="rank-medal" viewBox="0 0 60 70" role="img" aria-label="2位メダル">
+      <title>2位メダル（note色）</title>
+      <path d="M18,34 L14,64 L30,54 L46,64 L42,34 Z" fill="var(--nt-vivid)" stroke="var(--ink)" stroke-width="2"></path>
+      <circle cx="30" cy="26" r="24" fill="var(--nt-vivid)" stroke="var(--ink)" stroke-width="2.5"></circle>
+      <circle cx="30" cy="26" r="15" fill="var(--ink)"></circle>
+      <text x="30" y="32" text-anchor="middle" class="svg-label-onink" font-size="18">2</text>
+    </svg>
+    <h2>第2位 AI×note（Claude Code×note）</h2>
+  </div>
+
+  <p>書いた記事は消えません。あなたが寝ている間も働きます。</p>
+  <p>Claude Codeは、文章もパソコン操作も手伝うAIです。ブラウザ操作を任せるには拡張機能などの準備が別途必要です。</p>
+  <p>パソコンの「ターミナル」という画面で使うAIです。公式サイトで登録してから始めます。</p>
+
+  <h3>ざっくりいうと</h3>
+  <figure class="fig zakkuri reveal">
+    <svg viewBox="0 0 600 220" role="img" aria-labelledby="fig9-title">
+      <title id="fig9-title">Claude Codeが書き、noteにのせ、2階建てで収入になる3コマ図</title>
+      <rect x="20" y="40" width="170" height="140" rx="14" fill="var(--nt-soft)" stroke="var(--nt-vivid)" stroke-width="2.5"></rect>
+      <text x="105" y="100" text-anchor="middle" class="svg-label-lg" fill="var(--nt-text)">Claude Code</text>
+      <text x="105" y="122" text-anchor="middle" class="svg-label-sm">記事を書く</text>
+      <text x="215" y="118" class="svg-label-lg">→</text>
+      <rect x="245" y="40" width="150" height="140" rx="14" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="320" y="100" text-anchor="middle" class="svg-label-lg">note</text>
+      <text x="320" y="122" text-anchor="middle" class="svg-label-sm">のせる</text>
+      <text x="420" y="118" class="svg-label-lg">→</text>
+      <rect x="450" y="40" width="130" height="140" rx="14" fill="var(--nt-soft)" stroke="var(--nt-vivid)" stroke-width="2.5"></rect>
+      <text x="515" y="94" text-anchor="middle" class="svg-label-lg" fill="var(--nt-text)">2階建て</text>
+      <text x="515" y="116" text-anchor="middle" class="svg-label-sm">無料+有料</text>
+    </svg>
+    <figcaption>図9: 2位のざっくりした流れ</figcaption>
+  </figure>
+
+  <h3>こんな流れ</h3>
+  <figure class="fig reveal">
+    <svg viewBox="0 0 600 240" role="img" aria-labelledby="fig10-title">
+      <title id="fig10-title">Claude Codeとnoteがつながり無料と有料に分かれる図</title>
+      <defs><marker id="a10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--ink)"></path></marker></defs>
+      <rect x="20" y="20" width="160" height="80" rx="14" fill="var(--nt-soft)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="100" y="65" text-anchor="middle" class="svg-label-lg" fill="var(--nt-text)">Claude Code</text>
+      <path d="M185,60 L235,60" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a10)"></path>
+      <rect x="240" y="20" width="120" height="80" rx="14" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="300" y="65" text-anchor="middle" class="svg-label-lg">note</text>
+      <path d="M270,105 L220,150" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a10)"></path>
+      <path d="M330,105 L390,150" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a10)"></path>
+      <rect x="60" y="155" width="180" height="70" rx="10" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="150" y="185" text-anchor="middle" class="svg-label-lg">無料記事</text>
+      <text x="150" y="205" text-anchor="middle" class="svg-label-sm">読者を集める</text>
+      <rect x="360" y="155" width="200" height="70" rx="10" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="460" y="185" text-anchor="middle" class="svg-label-onink">有料記事</text>
+      <text x="460" y="205" text-anchor="middle" class="svg-label-onink">収入になる</text>
+    </svg>
+    <figcaption>図10: Claude Codeとnoteがつながる図</figcaption>
+  </figure>
+
+  <h3>はじめの5歩</h3>
+  <figure class="fig step-sugoroku reveal">
+    <svg viewBox="0 0 600 200" role="img" aria-labelledby="fig11-title">
+      <title id="fig11-title">2位のはじめかたを5マスのすごろくで示す図</title>
+      <path d="M60,150 Q140,90 220,150 T380,150 T540,150" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"></path>
+      <g><circle cx="60" cy="150" r="30" fill="var(--nt-soft)" stroke="var(--ink)" stroke-width="2.5"></circle><text x="60" y="146" text-anchor="middle" class="svg-label-lg" fill="var(--nt-text)">①</text><text x="60" y="164" text-anchor="middle" class="svg-label-sm">テーマ</text></g>
+      <g><circle cx="195" cy="90" r="30" fill="var(--nt-soft)" stroke="var(--ink)" stroke-width="2.5"></circle><text x="195" y="86" text-anchor="middle" class="svg-label-lg" fill="var(--nt-text)">②</text><text x="195" y="104" text-anchor="middle" class="svg-label-sm">準備</text></g>
+      <g><circle cx="330" cy="150" r="30" fill="var(--nt-soft)" stroke="var(--ink)" stroke-width="2.5"></circle><text x="330" y="146" text-anchor="middle" class="svg-label-lg" fill="var(--nt-text)">③</text><text x="330" y="164" text-anchor="middle" class="svg-label-sm">生成</text></g>
+      <g><circle cx="465" cy="90" r="30" fill="var(--nt-soft)" stroke="var(--ink)" stroke-width="2.5"></circle><text x="465" y="86" text-anchor="middle" class="svg-label-lg" fill="var(--nt-text)">④</text><text x="465" y="104" text-anchor="middle" class="svg-label-sm">仕上げ</text></g>
+      <g><circle cx="540" cy="150" r="34" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.5"></circle><text x="540" y="146" text-anchor="middle" class="svg-label-onink" font-size="16">⑤</text><text x="540" y="164" text-anchor="middle" class="svg-label-onink">公開</text></g>
+    </svg>
+    <figcaption>図11: 2位のはじめの5歩</figcaption>
+  </figure>
+
+  <details class="prompt-fold">
+    <summary>③記事づくりの指示文はこちら（コピペOK）</summary>
+    <div class="prompt-fold-body">
+      <pre>〇〇というテーマで、初心者にも分かりやすいnote記事の
+下書きを作ってください。です・ます調、見出しは3つ、
+最後に「ここに私の体験を書く」という一言を残してください。</pre>
+    </div>
+  </details>
+
+  <h3>お金の入り方</h3>
+  <figure class="fig reveal">
+    <svg viewBox="0 0 600 220" role="img" aria-labelledby="fig12-title">
+      <title id="fig12-title">記事が24時間働く営業マンであることを示す図</title>
+      <rect x="230" y="50" width="140" height="110" rx="10" fill="var(--nt-soft)" stroke="var(--nt-vivid)" stroke-width="2.5"></rect>
+      <text x="300" y="100" text-anchor="middle" class="svg-label-lg" fill="var(--nt-text)">記事</text>
+      <circle cx="360" cy="60" r="22" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"></circle>
+      <line x1="360" y1="60" x2="360" y2="47" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"></line>
+      <line x1="360" y1="60" x2="369" y2="63" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"></line>
+      <text x="360" y="90" text-anchor="middle" class="svg-label-sm">24時間</text>
+      <path d="M225,105 L120,105" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"></path>
+      <text x="120" y="140" text-anchor="middle" class="svg-label-lg">読者</text>
+      <path d="M375,105 L480,105" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"></path>
+      <text x="480" y="140" text-anchor="middle" class="svg-label-lg">お金</text>
+      <text x="300" y="195" text-anchor="middle" class="svg-label">記事は24時間働く営業マンです</text>
+    </svg>
+    <figcaption>図12: 記事は24時間働く営業マン</figcaption>
+  </figure>
+
+  <h3>つまずきポイント</h3>
+  <div class="card-grid reveal">
+    <div class="card"><h3>コピペはNG</h3><p>自分の体験を混ぜてください。</p></div>
+    <div class="card"><h3>noteのルール</h3><p>規約を守って投稿します。</p></div>
+    <div class="card"><h3>まずは無料記事</h3><p>無料記事から始めます。</p></div>
+  </div>
+
+  <h3>はじめの一歩チェック</h3>
+  <ul class="checklist">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--nt-vivid)" stroke-width="2.5"></circle><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--nt-vivid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>noteを準備した</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--nt-vivid)" stroke-width="2.5"></circle><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--nt-vivid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>Claude Codeを準備した</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--nt-vivid)" stroke-width="2.5"></circle><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--nt-vivid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>書くテーマを決めた</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--nt-vivid)" stroke-width="2.5"></circle><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--nt-vivid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>体験を用意した</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--nt-vivid)" stroke-width="2.5"></circle><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--nt-vivid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>公開ルールを見た</li>
+  </ul>
+  <p class="note">※成果を保証するものではありません。収益には個人差があります。</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- no1: 第1位 Instagram×Manus AI -->
+<!-- ============================================================ -->
+<section id="no1" class="topic-mn">
+  <div class="sec-head reveal">
+    <svg class="rank-medal" viewBox="0 0 60 70" role="img" aria-label="1位メダル">
+      <title>1位メダル（Manus色）</title>
+      <path d="M18,34 L14,64 L30,54 L46,64 L42,34 Z" fill="var(--mn-vivid)" stroke="var(--ink)" stroke-width="2"></path>
+      <circle cx="30" cy="26" r="24" fill="var(--mn-vivid)" stroke="var(--ink)" stroke-width="2.5"></circle>
+      <circle cx="30" cy="26" r="15" fill="var(--ink)"></circle>
+      <text x="30" y="32" text-anchor="middle" class="svg-label-onink" font-size="18">1</text>
+    </svg>
+    <h2>第1位 Instagram×Manus AI</h2>
+  </div>
+
+  <p>投稿のあとの大変な作業をAIに任せられます。自動化パワーが3つで一番です。</p>
+  <p>Manusは、お願いすると調べて考えて結果まで出す秘書です。</p>
+
+  <h3>ざっくりいうと</h3>
+  <figure class="fig zakkuri reveal">
+    <svg viewBox="0 0 600 220" role="img" aria-labelledby="fig13-title">
+      <title id="fig13-title">投稿しManusが調べ次が伸びる3コマ図</title>
+      <rect x="20" y="40" width="160" height="140" rx="14" fill="var(--mn-soft)" stroke="var(--mn-vivid)" stroke-width="2.5"></rect>
+      <text x="100" y="105" text-anchor="middle" class="svg-label-lg" fill="var(--mn-text)">投稿する</text>
+      <text x="205" y="118" class="svg-label-lg">→</text>
+      <rect x="235" y="40" width="170" height="140" rx="14" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="320" y="100" text-anchor="middle" class="svg-label-lg">Manusが</text>
+      <text x="320" y="122" text-anchor="middle" class="svg-label-sm">調べて考える</text>
+      <text x="425" y="118" class="svg-label-lg">→</text>
+      <rect x="455" y="40" width="130" height="140" rx="14" fill="var(--mn-soft)" stroke="var(--mn-vivid)" stroke-width="2.5"></rect>
+      <text x="520" y="100" text-anchor="middle" class="svg-label-lg" fill="var(--mn-text)">次が</text>
+      <text x="520" y="122" text-anchor="middle" class="svg-label-sm">もっと伸びる</text>
+    </svg>
+    <figcaption>図13: 1位のざっくりした流れ</figcaption>
+  </figure>
+
+  <h3>こんな流れ</h3>
+  <figure class="fig reveal">
+    <svg viewBox="0 0 600 300" role="img" aria-labelledby="fig14-title">
+      <title id="fig14-title">投稿と分析がぐるぐる回る循環フロー図</title>
+      <defs><marker id="a14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--ink)"></path></marker></defs>
+      <rect x="230" y="20" width="140" height="65" rx="14" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="300" y="58" text-anchor="middle" class="svg-label-lg">①投稿</text>
+      <rect x="420" y="115" width="160" height="100" rx="14" fill="var(--mn-soft)" stroke="var(--mn-vivid)" stroke-width="2.5"></rect>
+      <text x="500" y="150" text-anchor="middle" class="svg-label-lg" fill="var(--mn-text)">②Manusが</text>
+      <text x="500" y="172" text-anchor="middle" class="svg-label-sm">分析とネタ出し</text>
+      <rect x="230" y="220" width="140" height="65" rx="14" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="300" y="255" text-anchor="middle" class="svg-label-lg">③次の投稿</text>
+      <rect x="20" y="115" width="160" height="100" rx="14" fill="var(--mn-soft)" stroke="var(--mn-vivid)" stroke-width="2.5"></rect>
+      <text x="100" y="155" text-anchor="middle" class="svg-label-lg" fill="var(--mn-text)">もっと</text>
+      <text x="100" y="177" text-anchor="middle" class="svg-label-sm">伸びる</text>
+      <path d="M370,60 C 410,75 420,95 425,113" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a14)"></path>
+      <path d="M440,218 C 400,240 380,248 372,250" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a14)"></path>
+      <path d="M228,250 C 180,240 165,225 160,217" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a14)"></path>
+      <path d="M150,113 C 170,90 210,68 228,58" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a14)"></path>
+    </svg>
+    <figcaption>図14: 投稿と分析がぐるぐる回る図</figcaption>
+  </figure>
+
+  <h3>はじめの5歩</h3>
+  <figure class="fig step-sugoroku reveal">
+    <svg viewBox="0 0 600 200" role="img" aria-labelledby="fig15-title">
+      <title id="fig15-title">1位のはじめかたを5マスのすごろくで示す図</title>
+      <path d="M60,150 Q140,90 220,150 T380,150 T540,150" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"></path>
+      <g><circle cx="60" cy="150" r="30" fill="var(--mn-soft)" stroke="var(--ink)" stroke-width="2.5"></circle><text x="60" y="146" text-anchor="middle" class="svg-label-lg" fill="var(--mn-text)">①</text><text x="60" y="164" text-anchor="middle" class="svg-label-sm">テーマ</text></g>
+      <g><circle cx="195" cy="90" r="30" fill="var(--mn-soft)" stroke="var(--ink)" stroke-width="2.5"></circle><text x="195" y="86" text-anchor="middle" class="svg-label-lg" fill="var(--mn-text)">②</text><text x="195" y="104" text-anchor="middle" class="svg-label-sm">投稿</text></g>
+      <g><circle cx="330" cy="150" r="30" fill="var(--mn-soft)" stroke="var(--ink)" stroke-width="2.5"></circle><text x="330" y="146" text-anchor="middle" class="svg-label-lg" fill="var(--mn-text)">③</text><text x="330" y="164" text-anchor="middle" class="svg-label-sm">依頼</text></g>
+      <g><circle cx="465" cy="90" r="30" fill="var(--mn-soft)" stroke="var(--ink)" stroke-width="2.5"></circle><text x="465" y="86" text-anchor="middle" class="svg-label-lg" fill="var(--mn-text)">④</text><text x="465" y="104" text-anchor="middle" class="svg-label-sm">改善</text></g>
+      <g><circle cx="540" cy="150" r="34" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.5"></circle><text x="540" y="146" text-anchor="middle" class="svg-label-onink" font-size="16">⑤</text><text x="540" y="164" text-anchor="middle" class="svg-label-onink">収益</text></g>
+    </svg>
+    <figcaption>図15: 1位のはじめの5歩</figcaption>
+  </figure>
+
+  <details class="prompt-fold">
+    <summary>③Manusへのお願い文はこちら（コピペOK）</summary>
+    <div class="prompt-fold-body">
+      <pre>私は〇〇について発信しています。直近の投稿の反応と、
+伸びている似たアカウントの傾向を調べ、次に投稿すべき
+ネタ案を5つ、理由つきで教えてください。</pre>
+    </div>
+  </details>
+
+  <h3>お金の入り方</h3>
+  <figure class="fig reveal">
+    <svg viewBox="0 0 600 240" role="img" aria-labelledby="fig16-title">
+      <title id="fig16-title">紹介・自分の商品・お仕事依頼の3つの入り口から収入に集まる図</title>
+      <circle cx="470" cy="120" r="60" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.5"></circle>
+      <text x="470" y="116" text-anchor="middle" class="svg-label-onink">収入</text>
+      <rect x="30" y="30" width="150" height="55" rx="10" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="105" y="63" text-anchor="middle" class="svg-label-lg">紹介</text>
+      <rect x="30" y="95" width="150" height="55" rx="10" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="105" y="128" text-anchor="middle" class="svg-label-lg">自分の商品</text>
+      <rect x="30" y="160" width="150" height="55" rx="10" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="105" y="193" text-anchor="middle" class="svg-label-lg">お仕事依頼</text>
+      <path d="M185,57 L410,100" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"></path>
+      <path d="M185,122 L410,120" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"></path>
+      <path d="M185,187 L410,140" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <figcaption>図16: お金が入る3つの入り口</figcaption>
+  </figure>
+
+  <h3>つまずきポイント</h3>
+  <div class="card-grid reveal">
+    <div class="card"><h3>投稿の自動化はNG</h3><p>Instagramのルール違反になります。</p></div>
+    <div class="card"><h3>最初は数字が少ない</h3><p>みんな最初はそうです。</p></div>
+    <div class="card"><h3>数字は週1回だけ見る</h3><p>見すぎなくて大丈夫です。</p></div>
+  </div>
+
+  <h3>はじめの一歩チェック</h3>
+  <ul class="checklist">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--mn-vivid)" stroke-width="2.5"></circle><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--mn-vivid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>Instagramを準備した</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--mn-vivid)" stroke-width="2.5"></circle><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--mn-vivid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>Manusを確認した</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--mn-vivid)" stroke-width="2.5"></circle><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--mn-vivid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>発信テーマを決めた</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--mn-vivid)" stroke-width="2.5"></circle><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--mn-vivid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>最初の投稿を作った</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--mn-vivid)" stroke-width="2.5"></circle><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--mn-vivid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>自動化しない事を確認した</li>
+  </ul>
+  <p class="note">※成果を保証するものではありません。収益には個人差があります。</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- which -->
+<!-- ============================================================ -->
+<section id="which">
+  <div class="sec-head reveal">
+    <span class="chip">6</span>
+    <h2>あなたはどれから?</h2>
+  </div>
+  <p>2つの質問で、はじめの一歩がわかります。</p>
+
+  <figure class="fig reveal">
+    <svg viewBox="0 0 600 320" role="img" aria-labelledby="fig17-title">
+      <title id="fig17-title">2つの質問で3つのどれかに着地する診断チャート</title>
+      <defs><marker id="a17" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--ink)"></path></marker></defs>
+      <rect x="200" y="15" width="200" height="55" rx="12" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="300" y="48" text-anchor="middle" class="svg-label-lg">今日から作りたい?</text>
+      <path d="M240,70 C 190,90 140,105 115,118" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a17)"></path>
+      <text x="170" y="90" class="svg-label-sm">Yes</text>
+      <path d="M360,70 C 410,90 445,100 465,113" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a17)"></path>
+      <text x="410" y="90" class="svg-label-sm">No</text>
+      <circle cx="90" cy="150" r="34" fill="var(--cv-soft)" stroke="var(--cv-vivid)" stroke-width="2.5"></circle>
+      <text x="90" y="146" text-anchor="middle" class="svg-label-lg" fill="var(--cv-text)">3位</text>
+      <text x="90" y="164" text-anchor="middle" class="svg-label-sm">Canva</text>
+      <rect x="400" y="115" width="200" height="55" rx="12" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"></rect>
+      <text x="500" y="148" text-anchor="middle" class="svg-label-lg">発信を続けたい?</text>
+      <path d="M450,170 C 420,200 400,225 385,245" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a17)"></path>
+      <text x="430" y="200" class="svg-label-sm">Yes</text>
+      <path d="M550,170 C 545,205 542,235 538,255" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a17)"></path>
+      <text x="555" y="205" class="svg-label-sm">No</text>
+      <circle cx="360" cy="280" r="34" fill="var(--mn-soft)" stroke="var(--mn-vivid)" stroke-width="2.5"></circle>
+      <text x="360" y="276" text-anchor="middle" class="svg-label-lg" fill="var(--mn-text)">1位</text>
+      <text x="360" y="294" text-anchor="middle" class="svg-label-sm">Manus</text>
+      <circle cx="540" cy="295" r="34" fill="var(--nt-soft)" stroke="var(--nt-vivid)" stroke-width="2.5"></circle>
+      <text x="540" y="291" text-anchor="middle" class="svg-label-lg" fill="var(--nt-text)">2位</text>
+      <text x="540" y="309" text-anchor="middle" class="svg-label-sm">note</text>
+    </svg>
+    <figcaption>図17: 2つの質問で3つに分かれる図</figcaption>
+  </figure>
+
+  <div class="card-grid reveal">
+    <div class="card"><h3>3位に着地</h3><p>Canvaから形にしましょう。</p></div>
+    <div class="card"><h3>1位に着地</h3><p>Manusで発信を育てましょう。</p></div>
+    <div class="card"><h3>2位に着地</h3><p>noteでじっくり書きましょう。</p></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- roadmap -->
+<!-- ============================================================ -->
+<section id="roadmap">
+  <div class="sec-head reveal">
+    <span class="chip">7</span>
+    <h2>育てる近道マップ</h2>
+  </div>
+  <p>3位→2位→1位の順に育てるのが近道です。</p>
+
+  <figure class="fig reveal">
+    <svg viewBox="0 0 600 220" role="img" aria-labelledby="fig18-title">
+      <title id="fig18-title">3位から2位、1位へと育てる一本道のすごろく図</title>
+      <line x1="70" y1="130" x2="530" y2="130" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"></line>
+      <circle cx="100" cy="130" r="34" fill="var(--cv-soft)" stroke="var(--cv-vivid)" stroke-width="2.5"></circle>
+      <text x="100" y="126" text-anchor="middle" class="svg-label-lg" fill="var(--cv-text)">3位</text>
+      <text x="100" y="144" text-anchor="middle" class="svg-label-sm">Canva</text>
+      <text x="100" y="100" text-anchor="middle" class="svg-label-sm">0→1</text>
+      <circle cx="300" cy="130" r="34" fill="var(--nt-soft)" stroke="var(--nt-vivid)" stroke-width="2.5"></circle>
+      <text x="300" y="126" text-anchor="middle" class="svg-label-lg" fill="var(--nt-text)">2位</text>
+      <text x="300" y="144" text-anchor="middle" class="svg-label-sm">note</text>
+      <text x="300" y="100" text-anchor="middle" class="svg-label-sm">積み上げ</text>
+      <circle cx="500" cy="130" r="34" fill="var(--mn-soft)" stroke="var(--mn-vivid)" stroke-width="2.5"></circle>
+      <text x="500" y="126" text-anchor="middle" class="svg-label-lg" fill="var(--mn-text)">1位</text>
+      <text x="500" y="144" text-anchor="middle" class="svg-label-sm">Manus</text>
+      <text x="500" y="100" text-anchor="middle" class="svg-label-sm">自動化</text>
+    </svg>
+    <figcaption>図18: 3つを育てる順番の図</figcaption>
+  </figure>
+
+  <div class="card-grid reveal">
+    <div class="card"><h3>3位: 0→1</h3><p>まず1つ形にします。小さな自信が生まれます。</p></div>
+    <div class="card"><h3>2位: 積み上げ</h3><p>書く力で仲間を増やします。記事がたまります。</p></div>
+    <div class="card"><h3>1位: 自動化</h3><p>発信を任せて育てます。パワーが一番大きくなります。</p></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- faq -->
+<!-- ============================================================ -->
+<section id="faq">
+  <div class="sec-head reveal">
+    <span class="chip">8</span>
+    <h2>よくある質問</h2>
+  </div>
+
+  <details class="faq-item reveal">
+    <summary>お金はかかりますか?<span class="icon">+</span></summary>
+    <div class="a">無料で始められる部分が多いです。使い方次第で有料プランも選べます。</div>
+  </details>
+  <details class="faq-item reveal">
+    <summary>スマホだけでもできますか?<span class="icon">+</span></summary>
+    <div class="a">ChatGPT・Canva・Instagram・noteはスマホでOKです。Claude Codeはパソコンが向いています。</div>
+  </details>
+  <details class="faq-item reveal">
+    <summary>1日どれくらいの時間が必要ですか?<span class="icon">+</span></summary>
+    <div class="a">はじめは30分ほどで大丈夫です。慣れたら少しずつ増やせます。</div>
+  </details>
+  <details class="faq-item reveal">
+    <summary>無料版のAIでもできますか?<span class="icon">+</span></summary>
+    <div class="a">無料版でも十分に試せます。慣れてきたら有料も検討しましょう。</div>
+  </details>
+  <details class="faq-item reveal">
+    <summary>顔出しは必要ですか?<span class="icon">+</span></summary>
+    <div class="a">必須ではありません。顔を出さない進め方もできます。</div>
+  </details>
+  <details class="faq-item reveal">
+    <summary>初心者でも大丈夫ですか?<span class="icon">+</span></summary>
+    <div class="a">はい、順番どおりに進めれば大丈夫です。焦らず一歩ずつ進めましょう。</div>
+  </details>
+</section>
+
+<!-- ============================================================ -->
+<!-- outro -->
+<!-- ============================================================ -->
+<section id="outro">
+  <div class="sec-head reveal">
+    <span class="chip">9</span>
+    <h2>注意とおやくそく</h2>
+  </div>
+
+  <div class="caution reveal">
+    <div class="head">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L22 20 L2 20 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"></path><line x1="12" y1="9" x2="12" y2="14" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"></line><circle cx="12" cy="17" r="1.3" fill="var(--ink)"></circle></svg>
+      ご利用にあたって
+    </div>
+    <ul>
+      <li>この内容で成果を保証するものではありません。収益には個人差があります。</li>
+      <li>各サービスの規約や料金は変わることがあります。この内容は2026年7月時点の情報です。</li>
+      <li>無断の自動投稿やコピペの量産はおすすめしません。</li>
+      <li>行動の結果は、ご自身の判断と責任でお願いします。</li>
+    </ul>
+  </div>
+
+  <div class="cta-box reveal">
+    <h2>次の一歩</h2>
+    <p>気になった順位から、今日一歩だけ試してみましょう。小さな一歩が、いちばんの近道です。</p>
+  </div>
+</section>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    for (var i = 0; i < els.length; i++) { els[i].classList.add('is-visible'); }
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  for (var j = 0; j < els.length; j++) { io.observe(els[j]); }
+});
+</script>
+</body>
+</html>
