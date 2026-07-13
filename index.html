@@ -3,25 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI×自動化 副業TOP3発表 | 無料特典</title>
+<title>AIに任せる副業、いま伸びているのはこの3つ | 無料特典</title>
 <style>
   :root{
-    --paper:#F6F4EE;
-    --column:#FCFBF8;
+    /* 無彩色（暖かい紙とインク） */
+    --paper:#FFFAF2;
+    --column:#FFFDF9;
     --white:#FFFFFF;
-    --ink:#22252B;
-    --ink-2:#585D66;
-    --line:#E5E1D6;
-    --line-soft:#EDEAE0;
-    --violet:#5B3FA8;
-    --violet-deep:#2E2354;
-    --violet-text:#4C3390;
-    --violet-wash:#EEEAF8;
-    --amber:#D98A1F;
-    --amber-text:#8A5A00;
-    --amber-wash:#F7EDD9;
+    --ink:#24211D;
+    --ink-2:#5C554C;
+    --line:#EDE6DA;
+    --line-soft:#F4EFE6;
+    /* 主色 = オレンジ（自動化・光） */
+    --orange:#F97316;
+    --orange-deep:#7C2D12;
+    --orange-text:#B34700;
+    --orange-wash:#FFEEDD;
+    /* 差し色 = ティール */
+    --teal:#0E9384;
+    --teal-text:#0B6F65;
+    --teal-wash:#E3F5F2;
+    /* 章ごとのブランドアクセント（図形・チップ・アイコン専用。本文の文字色には使わない） */
+    --gpt:#10A37F;        --gpt-text:#0A6E56;
+    --canva-a:#00C4CC;    --canva-b:#7D2AE8;    --canva-text:#5B1BB0;
+    --note:#41C9B4;       --note-text:#0F7A6B;
+    --claude:#D97757;     --claude-text:#9A3F22;
+    --ig-1:#F58529; --ig-2:#DD2A7B; --ig-3:#8134AF; --ig-4:#515BD4; --ig-text:#A21D5E;
+    --manus:#111111;      --manus-2:#FFFFFF;     --manus-text:#111111;
     --sans:"Hiragino Kaku Gothic ProN","Hiragino Kaku Gothic Pro","ヒラギノ角ゴシック","Hiragino Sans","Yu Gothic Medium","YuGothic","Meiryo",system-ui,sans-serif;
-    --shadow:0 24px 60px -28px rgba(46,35,84,.28);
+    --shadow:0 20px 50px -26px rgba(124,45,18,.22);
   }
 
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -43,14 +53,14 @@
 
   .page{max-width:452px;margin:0 auto;background:var(--column);box-shadow:var(--shadow);overflow:hidden;}
 
-  .progress{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,var(--amber),var(--violet));z-index:50;transition:width .12s linear;}
+  .progress{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,var(--orange),var(--teal));z-index:50;transition:width .12s linear;}
 
   .block{padding:56px 28px;}
   .block--tight{padding:40px 28px;}
   .divider{height:1px;background:var(--line-soft);margin:0 28px;}
 
-  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:600;letter-spacing:.24em;color:var(--amber-text);margin:0 0 16px;}
-  .eyebrow::before{content:"";width:20px;height:1px;background:var(--amber);opacity:.9;}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:600;letter-spacing:.24em;color:var(--orange-text);margin:0 0 16px;}
+  .eyebrow::before{content:"";width:20px;height:1px;background:var(--orange);opacity:.9;}
 
   h1,h2,h3{margin:0;font-weight:600;letter-spacing:.01em;font-feature-settings:"palt" 1;}
   .h-hero{font-size:32px;line-height:1.42;font-weight:600;}
@@ -58,57 +68,47 @@
   p{margin:0;}
   .lead{font-size:15px;color:var(--ink-2);line-height:1.95;}
   .fine{font-size:12.5px;color:var(--ink-2);line-height:1.85;letter-spacing:.03em;}
-  .em{color:var(--violet-text);font-weight:600;}
-  .em-amber{color:var(--amber-text);font-weight:600;}
+  .em{color:var(--teal-text);font-weight:600;}
+  .em-orange{color:var(--orange-text);font-weight:600;}
   .nowrap{white-space:nowrap;}
 
   /* ── 表紙 ───────────────────────── */
   .cover{
-    background:
-      radial-gradient(120% 80% at 80% -10%, rgba(217,138,31,.14), transparent 60%),
-      var(--violet-deep);
-    color:var(--white);
+    background:linear-gradient(180deg, var(--orange-wash) 0%, var(--column) 100%);
     padding:52px 28px 48px;
     position:relative;
     overflow:hidden;
   }
-  .cover .eyebrow{color:rgba(255,255,255,.8);}
-  .cover .eyebrow::before{background:var(--amber);}
-  .cover .h-hero{color:var(--white);}
-  .cover .h-hero .u{background:linear-gradient(transparent 62%, rgba(217,138,31,.45) 62%);padding:0 .04em;}
-  .cover-sub{margin-top:18px;font-size:14.5px;line-height:2;color:rgba(255,255,255,.82);}
+  .cover .eyebrow{color:var(--orange-text);}
+  .cover .eyebrow::before{background:var(--orange);}
+  .cover .h-hero{color:var(--ink);}
+  .cover .h-hero .u{background:linear-gradient(transparent 62%, rgba(249,115,22,.35) 62%);padding:0 .04em;}
+  .cover-sub{margin-top:18px;font-size:14.5px;line-height:2;color:var(--ink-2);}
   .cover-tag{
-    display:inline-block;margin-top:24px;font-size:11.5px;letter-spacing:.14em;color:var(--violet-deep);font-weight:600;
-    background:var(--amber);padding:8px 15px;border-radius:2px;
+    display:inline-block;margin-top:24px;font-size:11.5px;letter-spacing:.1em;color:var(--ink);font-weight:600;
+    background:var(--orange-wash);border:1px solid var(--orange);padding:8px 15px;border-radius:20px;
   }
-  .cover-fine{display:block;margin-top:14px;font-size:11.5px;letter-spacing:.08em;color:rgba(255,255,255,.55);}
+  .cover-fine{display:block;margin-top:14px;font-size:11.5px;letter-spacing:.08em;color:var(--ink-2);}
   .cover-figure{margin-top:30px;}
   .cover-figure svg{width:100%;height:auto;display:block;}
 
-  /* ── reveal-card（発表演出） ───── */
-  .reveal-card{
-    background:var(--violet-deep);
-    border-radius:14px;padding:36px 22px;text-align:center;position:relative;overflow:hidden;
+  /* ── rank-card（順位カード） ───── */
+  .rank-card{
+    background:var(--orange-wash);
+    border:1px solid var(--line);
+    border-radius:14px;padding:28px 22px;text-align:center;position:relative;overflow:hidden;
   }
-  .reveal-card .rc-eyebrow{font-size:11px;font-weight:600;letter-spacing:.22em;color:rgba(255,255,255,.6);}
-  .reveal-card .rc-pause{margin-top:14px;font-size:16px;font-weight:600;color:rgba(255,255,255,.88);letter-spacing:.04em;}
-  .reveal-card .rc-figure{margin:18px auto 6px;}
-  .reveal-card .rc-figure svg{width:100%;height:auto;display:block;}
-  .reveal-card .rc-name{margin-top:8px;font-size:21px;font-weight:600;color:var(--white);line-height:1.4;}
-  .reveal-card .rc-sub{margin-top:8px;font-size:12.5px;letter-spacing:.1em;color:rgba(255,255,255,.7);font-weight:600;}
-  .reveal-card .rc-pause br{content:"";}
-  .reveal-card--silver{padding:40px 22px;}
-  .reveal-card--silver::before{
-    content:"";position:absolute;inset:9px;border:1px solid rgba(217,138,31,.35);border-radius:9px;pointer-events:none;
+  .rank-card .rank-label{font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--orange-text);}
+  .rank-card .rank-figure{margin:16px auto 4px;max-width:220px;}
+  .rank-card .rank-figure svg{width:100%;height:auto;display:block;}
+  .rank-card .rank-name{margin-top:8px;font-size:19px;font-weight:600;color:var(--ink);line-height:1.4;}
+  .rank-card .rank-line{margin-top:6px;font-size:13px;color:var(--ink-2);line-height:1.7;}
+  .rank-card--top{
+    padding:34px 22px;border:2px solid var(--orange);
+    background:linear-gradient(180deg,var(--orange-wash) 0%, var(--white) 100%);
   }
-  .rc-drumroll{margin-top:16px;display:flex;justify-content:center;gap:7px;}
-  .rc-drumroll span{width:4px;height:4px;border-radius:50%;background:var(--amber);opacity:.35;}
-  .rc-drumroll span:nth-child(1){opacity:.25;}
-  .rc-drumroll span:nth-child(2){opacity:.45;}
-  .rc-drumroll span:nth-child(3){opacity:.65;}
-  .rc-drumroll span:nth-child(4){opacity:.85;}
-  .rc-drumroll span:nth-child(5){opacity:1;}
-  .reveal-card--gold{padding:44px 22px;}
+  .rank-card--top .rank-figure{max-width:260px;}
+  .rank-card--top .rank-name{font-size:21px;}
 
   /* ── 汎用カード ───────────────── */
   .card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:20px 18px;}
@@ -117,7 +117,7 @@
   /* ── notice（気づきカード） ───── */
   .notices{margin-top:20px;display:grid;gap:12px;}
   .notice{display:flex;gap:13px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:15px 15px;}
-  .notice .ico{flex:0 0 34px;height:34px;border-radius:9px;background:var(--amber-wash);display:flex;align-items:center;justify-content:center;}
+  .notice .ico{flex:0 0 34px;height:34px;border-radius:9px;background:var(--orange-wash);display:flex;align-items:center;justify-content:center;}
   .notice .ico svg{width:18px;height:18px;}
   .notice .t{font-size:14px;font-weight:600;line-height:1.6;}
   .notice .d{font-size:12.5px;color:var(--ink-2);margin-top:4px;line-height:1.75;}
@@ -131,101 +131,105 @@
   .compare{margin-top:22px;display:grid;grid-template-columns:1fr;gap:12px;}
   .compare-row{border:1px solid var(--line);border-radius:10px;overflow:hidden;}
   .compare-head{padding:10px 15px;font-size:12px;font-weight:600;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center;}
-  .compare-a .compare-head{background:var(--violet-wash);color:var(--violet-text);}
-  .compare-b .compare-head{background:var(--amber-wash);color:var(--amber-text);}
+  .compare-a .compare-head{background:var(--teal-wash);color:var(--teal-text);}
+  .compare-b .compare-head{background:var(--orange-wash);color:var(--orange-text);}
   .compare-body{display:grid;grid-template-columns:1fr 1fr;}
   .compare-cell{padding:14px 15px;}
   .compare-cell + .compare-cell{border-left:1px solid var(--line-soft);}
   .compare-cell .k{font-size:11px;color:var(--ink-2);letter-spacing:.06em;}
   .compare-cell .v{font-size:16.5px;font-weight:600;color:var(--ink);margin-top:4px;line-height:1.4;}
-  .compare-b .compare-cell .v{color:var(--amber-text);}
+  .compare-b .compare-cell .v{color:var(--orange-text);}
+  @media (max-width:360px){
+    .compare-body{grid-template-columns:1fr;}
+    .compare-cell + .compare-cell{border-left:none;border-top:1px solid var(--line-soft);}
+  }
 
-  .profit{margin-top:14px;text-align:center;border:1px dashed var(--amber);border-radius:10px;padding:16px;background:var(--amber-wash);}
-  .profit .lbl{font-size:11.5px;letter-spacing:.08em;color:var(--amber-text);font-weight:600;}
-  .profit .big{font-size:17px;font-weight:600;color:var(--violet-text);margin-top:8px;line-height:1.55;}
+  .profit{margin-top:14px;text-align:center;border:1px dashed var(--orange);border-radius:10px;padding:16px;background:var(--orange-wash);}
+  .profit .lbl{font-size:11.5px;letter-spacing:.08em;color:var(--orange-text);font-weight:600;}
+  .profit .big{font-size:17px;font-weight:600;color:var(--teal-text);margin-top:8px;line-height:1.55;}
 
   /* ── 手順（番号つきステップ） ─── */
   .steps{margin-top:24px;position:relative;}
   .step{position:relative;padding:0 0 28px 60px;}
   .step:last-child{padding-bottom:0;}
-  .step::before{content:"";position:absolute;left:22px;top:10px;bottom:-6px;width:2px;background:linear-gradient(var(--violet) 0%, var(--line) 100%);}
+  .step::before{content:"";position:absolute;left:22px;top:10px;bottom:-6px;width:2px;background:linear-gradient(var(--teal) 0%, var(--line) 100%);}
   .step:last-child::before{display:none;}
   .step-no{
     position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;
-    background:linear-gradient(180deg,var(--violet),var(--violet-deep));color:var(--white);
+    background:var(--orange-deep);color:var(--white);
     display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;z-index:2;
-    box-shadow:0 6px 14px -6px rgba(46,35,84,.55);
+    box-shadow:0 6px 14px -6px rgba(124,45,18,.55);
   }
-  .step-no::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--amber);opacity:.6;}
+  .step-no::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--orange);opacity:.6;}
   .step-t{font-size:15.5px;font-weight:600;line-height:1.6;padding-top:5px;}
   .step-d{font-size:13px;color:var(--ink-2);margin-top:6px;line-height:1.85;}
-  .step-chip{display:inline-block;margin-top:9px;font-size:11px;letter-spacing:.04em;color:var(--violet-text);background:var(--violet-wash);border-radius:20px;padding:4px 11px;font-weight:600;}
+  .step-chip{display:inline-block;margin-top:9px;font-size:11px;letter-spacing:.04em;color:var(--teal-text);background:var(--teal-wash);border-radius:20px;padding:4px 11px;font-weight:600;}
 
-  .callout{margin-top:20px;border-left:3px solid var(--amber);background:var(--amber-wash);border-radius:0 8px 8px 0;padding:14px 16px;font-size:13px;color:var(--amber-text);line-height:1.85;}
-  .callout b{color:var(--amber-text);}
-  .callout.v{border-left-color:var(--violet);background:var(--violet-wash);color:var(--violet-text);}
-  .callout.v b{color:var(--violet-text);}
+  .callout{margin-top:20px;border-left:3px solid var(--orange);background:var(--orange-wash);border-radius:0 8px 8px 0;padding:14px 16px;font-size:13px;color:var(--orange-text);line-height:1.85;}
+  .callout b{color:var(--orange-text);}
+  .callout.v{border-left-color:var(--teal);background:var(--teal-wash);color:var(--teal-text);}
+  .callout.v b{color:var(--teal-text);}
 
   /* ── プロンプト設計図（blueprint・折りたたみ） ── */
   details.prompt-fold{margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white);}
   details.prompt-fold summary{
-    list-style:none;cursor:pointer;padding:12px 16px;background:var(--violet-deep);color:var(--white);
+    list-style:none;cursor:pointer;padding:12px 16px;background:var(--orange-deep);color:var(--white);
     font-size:12.5px;letter-spacing:.08em;font-weight:600;display:flex;align-items:center;gap:8px;
   }
   details.prompt-fold summary::-webkit-details-marker{display:none;}
-  details.prompt-fold summary::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);flex:0 0 auto;}
+  details.prompt-fold summary::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);flex:0 0 auto;}
   details.prompt-fold summary .arrow{margin-left:auto;font-size:11px;letter-spacing:.06em;opacity:.75;}
   .bp-el{display:flex;gap:12px;padding:13px 16px;align-items:baseline;}
   .bp-el + .bp-el{border-top:1px solid var(--line-soft);}
-  .bp-k{flex:0 0 70px;font-size:12.5px;font-weight:600;color:var(--violet-text);}
+  .bp-k{flex:0 0 70px;font-size:12.5px;font-weight:600;color:var(--teal-text);}
   .bp-v{font-size:12.5px;color:var(--ink-2);line-height:1.7;}
-  .bp-example{padding:14px 16px;border-top:1px dashed var(--line);background:var(--amber-wash);}
-  .bp-example .lbl{font-size:11px;letter-spacing:.1em;color:var(--amber-text);font-weight:600;}
-  .bp-example .txt{margin-top:8px;font-size:13px;line-height:1.9;color:var(--ink);border-left:2px solid var(--amber);padding-left:12px;white-space:pre-wrap;}
+  .bp-example{padding:14px 16px;border-top:1px dashed var(--line);background:var(--orange-wash);}
+  .bp-example .lbl{font-size:11px;letter-spacing:.1em;color:var(--orange-text);font-weight:600;}
+  .bp-example .txt{margin-top:8px;font-size:13px;line-height:1.9;color:var(--ink);border-left:2px solid var(--orange);padding-left:12px;white-space:pre-wrap;}
 
   /* ── お金に変える（アイコン行） ── */
   .money-flow{margin-top:20px;display:grid;gap:0;}
   .mf{display:flex;align-items:center;gap:13px;padding:12px 0;}
   .mf + .mf{border-top:1px solid var(--line-soft);}
-  .mf .mf-ico{flex:0 0 36px;height:36px;border-radius:9px;background:var(--violet-wash);display:flex;align-items:center;justify-content:center;}
+  .mf .mf-ico{flex:0 0 36px;height:36px;border-radius:9px;background:var(--teal-wash);display:flex;align-items:center;justify-content:center;}
   .mf .mf-ico svg{width:18px;height:18px;}
   .mf .mf-t{font-size:14px;font-weight:600;}
   .mf .mf-d{font-size:12px;color:var(--ink-2);margin-top:2px;line-height:1.65;}
 
   /* ── ミニblueprint（常時展開・記事の型など） ── */
   .blueprint{margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white);}
-  .blueprint .bp-head{padding:12px 16px;background:var(--violet-deep);color:var(--white);font-size:12.5px;letter-spacing:.08em;font-weight:600;display:flex;align-items:center;gap:8px;}
-  .blueprint .bp-head::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);flex:0 0 auto;}
+  .blueprint .bp-head{padding:12px 16px;background:var(--orange-deep);color:var(--white);font-size:12.5px;letter-spacing:.08em;font-weight:600;display:flex;align-items:center;gap:8px;}
+  .blueprint .bp-head::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);flex:0 0 auto;}
 
   /* ── 価格ティア（中段をアンバー強調） ── */
   .tier{margin-top:20px;display:grid;gap:10px;}
   .tier-row{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:10px;padding:13px 16px;background:var(--white);}
-  .tier-row.is-mid{border-color:var(--amber);background:var(--amber-wash);box-shadow:0 8px 20px -14px rgba(217,138,31,.5);}
-  .tier-no{flex:0 0 30px;height:30px;border-radius:50%;background:var(--violet-wash);color:var(--violet-text);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;}
-  .tier-row.is-mid .tier-no{background:var(--amber);color:var(--violet-deep);}
+  .tier-row.is-mid{border-color:var(--orange);background:var(--orange-wash);box-shadow:0 8px 20px -14px rgba(249,115,22,.5);}
+  .tier-no{flex:0 0 30px;height:30px;border-radius:50%;background:var(--teal-wash);color:var(--teal-text);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;}
+  .tier-row.is-mid .tier-no{background:var(--orange);color:var(--ink);}
   .tier-t{font-size:13.5px;font-weight:600;color:var(--ink);}
-  .tier-row.is-mid .tier-t{color:var(--amber-text);}
+  .tier-row.is-mid .tier-t{color:var(--orange-text);}
   .tier-d{font-size:12px;color:var(--ink-2);margin-top:2px;line-height:1.6;}
 
   /* ── 委任リスト（Manusに任せる仕事） ── */
   .deleg{margin-top:20px;border:1px solid var(--line);border-radius:12px;background:var(--white);overflow:hidden;}
-  .deleg-head{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--violet-wash);font-size:12.5px;font-weight:600;color:var(--violet-text);letter-spacing:.04em;}
+  .deleg-head{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--teal-wash);font-size:12.5px;font-weight:600;color:var(--teal-text);letter-spacing:.04em;}
   .deleg-i{display:flex;align-items:center;gap:12px;padding:12px 16px;font-size:13.5px;color:var(--ink);}
   .deleg-i + .deleg-i{border-top:1px solid var(--line-soft);}
-  .deleg-i .arrow{flex:0 0 20px;color:var(--amber-text);font-size:14px;}
+  .deleg-i .arrow{flex:0 0 20px;color:var(--orange-text);font-size:14px;}
 
   /* ── 担当バッジ（あなた/Manus） ── */
   .role-badge{display:inline-block;margin-left:8px;font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:20px;vertical-align:middle;}
-  .role-badge.you{color:var(--violet-text);background:var(--violet-wash);}
-  .role-badge.ai{color:var(--amber-text);background:var(--amber-wash);}
+  .role-badge.you{color:var(--teal-text);background:var(--teal-wash);}
+  .role-badge.ai{color:var(--orange-text);background:var(--orange-wash);}
 
   /* ── フロー（縦・ドット） ─────── */
   .flow{position:relative;margin-top:22px;padding-left:4px;}
   .flow-item{position:relative;padding:0 0 24px 50px;}
   .flow-item:last-child{padding-bottom:0;}
-  .flow-item::before{content:"";position:absolute;left:15px;top:6px;bottom:-6px;width:2px;background:linear-gradient(var(--amber),var(--line));}
+  .flow-item::before{content:"";position:absolute;left:15px;top:6px;bottom:-6px;width:2px;background:linear-gradient(var(--orange),var(--line));}
   .flow-item:last-child::before{display:none;}
-  .flow-dot{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--white);border:1.5px solid var(--violet);display:flex;align-items:center;justify-content:center;color:var(--violet-text);font-weight:600;font-size:13px;z-index:2;}
+  .flow-dot{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--white);border:1.5px solid var(--teal);display:flex;align-items:center;justify-content:center;color:var(--teal-text);font-weight:600;font-size:13px;z-index:2;}
   .flow-title{font-size:15px;font-weight:600;color:var(--ink);line-height:1.6;}
   .flow-note{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.75;}
 
@@ -233,22 +237,22 @@
   .table-wrap{overflow-x:auto;margin-top:20px;border:1px solid var(--line);border-radius:12px;}
   table.compare-table{border-collapse:collapse;width:100%;min-width:400px;background:var(--white);}
   table.compare-table th,table.compare-table td{border-bottom:1px solid var(--line-soft);padding:11px 14px;text-align:left;font-size:13px;vertical-align:top;white-space:nowrap;}
-  table.compare-table thead th{background:var(--violet-deep);color:var(--white);font-size:12.5px;font-weight:600;}
+  table.compare-table thead th{background:var(--orange-deep);color:var(--white);font-size:12.5px;font-weight:600;}
   table.compare-table tbody th{font-weight:600;background:var(--paper);color:var(--ink-2);font-size:12px;}
   table.compare-table tr:last-child td,table.compare-table tr:last-child th{border-bottom:none;}
 
   /* ── まとめ（チェック） ───────── */
   .recap{margin-top:20px;display:grid;gap:10px;}
   .recap-i{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.7;}
-  .recap-i .ck{flex:0 0 22px;height:22px;border-radius:50%;background:var(--amber-wash);display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .recap-i .ck{flex:0 0 22px;height:22px;border-radius:50%;background:var(--orange-wash);display:flex;align-items:center;justify-content:center;margin-top:1px;}
   .recap-i .ck svg{width:12px;height:12px;}
 
   /* ── FAQ ──────────────────────── */
   details.faq{border:1px solid var(--line);border-radius:10px;margin-top:10px;overflow:hidden;background:var(--white);}
   details.faq summary{list-style:none;cursor:pointer;padding:14px 16px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:12px;}
   details.faq summary::-webkit-details-marker{display:none;}
-  details.faq summary .icon{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--violet);color:var(--violet-text);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;}
-  details.faq[open] summary .icon{background:var(--violet);color:var(--white);}
+  details.faq summary .icon{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--teal);color:var(--teal-text);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;}
+  details.faq[open] summary .icon{background:var(--teal-wash);color:var(--teal-text);border-color:var(--teal);}
   details.faq .a{padding:0 16px 16px;font-size:13.5px;color:var(--ink-2);line-height:1.85;}
 
   /* ── 注意（免責） ─────────────── */
@@ -260,22 +264,21 @@
 
   /* ── CTA ──────────────────────── */
   .cta{
-    background:radial-gradient(120% 90% at 15% 0%, rgba(217,138,31,.16), transparent 55%),
-      var(--violet-deep);
-    color:var(--white);padding:52px 28px 56px;text-align:center;
+    background:linear-gradient(180deg, var(--orange-wash) 0%, var(--column) 100%);
+    color:var(--ink);padding:52px 28px 56px;text-align:center;
   }
-  .cta .eyebrow{color:rgba(255,255,255,.8);justify-content:center;}
-  .cta .eyebrow::before{background:var(--amber);}
-  .cta h2{font-size:21px;line-height:1.6;color:var(--white);}
-  .cta p{margin-top:14px;font-size:13.5px;line-height:1.95;color:rgba(255,255,255,.78);}
+  .cta .eyebrow{color:var(--orange-text);justify-content:center;}
+  .cta .eyebrow::before{background:var(--orange);}
+  .cta h2{font-size:21px;line-height:1.6;color:var(--ink);}
+  .cta p{margin-top:14px;font-size:13.5px;line-height:1.95;color:var(--ink-2);}
   .cta-btn{
     display:inline-flex;align-items:center;gap:9px;margin-top:26px;text-decoration:none;
-    background:var(--amber);color:var(--violet-deep);
+    background:var(--orange);color:var(--ink);
     font-weight:600;font-size:15px;letter-spacing:.03em;padding:15px 28px;border-radius:40px;
-    box-shadow:0 14px 30px -12px rgba(217,138,31,.55);
+    box-shadow:0 14px 30px -12px rgba(249,115,22,.5);
   }
   .cta-btn svg{width:17px;height:17px;}
-  .cta-fine{margin-top:16px;font-size:11.5px;color:rgba(255,255,255,.55);letter-spacing:.04em;}
+  .cta-fine{margin-top:16px;font-size:11.5px;color:var(--ink-2);letter-spacing:.04em;}
 
   .foot{padding:24px 28px 36px;text-align:center;}
   .foot p{font-size:11px;color:var(--ink-2);line-height:1.9;letter-spacing:.02em;}
@@ -298,32 +301,37 @@
   <header class="cover" id="hero">
     <span class="eyebrow">副業をはじめたい人へ</span>
     <h1 class="h-hero">
-      AI×自動化 副業、<br>
-      今夜<span class="u">TOP3発表</span>。
-    </h1>
+      AIに任せる副業、<br>
+      いま<wbr>伸びているのは<wbr><span class="u nowrap">この3つ。</span></h1>
     <p class="cover-sub">
-      AIに<wbr>仕事を任せる考え方から、<br>
-      副業TOP3の<wbr>はじめ方、<br>
-      自分に合う<wbr>1つの見つけ方まで。
+      ChatGPT、Canva、note、<wbr>Claude、Instagram、Manus。<br>
+      名前は<wbr>聞いたことがあっても、<wbr>どう組み合わせれば<wbr>お金になるのかは、<wbr>なかなか分かりません。<br>
+      この資料では、<wbr>その組み合わせを3つに絞って、<wbr>3位から順に紹介します。
     </p>
-    <span class="cover-tag">3つ、順番に発表します</span>
+    <span class="cover-tag">3位 <wbr>→ 2位 <wbr>→ 1位 <wbr>の順に紹介します</span>
     <span class="cover-fine">読む目安：約8分</span>
 
     <div class="cover-figure">
-      <svg viewBox="0 0 392 168" role="img" aria-label="ステージの上に3つの表彰台がならび、スポットライトが当たっている図">
-        <title>ステージに3つの表彰台とスポットライト</title>
-        <path d="M196 6 L120 150 L272 150 Z" fill="rgba(217,138,31,.16)"/>
-        <path d="M196 6 L160 150 L232 150 Z" fill="rgba(217,138,31,.22)"/>
-        <line x1="20" y1="150" x2="372" y2="150" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
-        <rect x="52" y="118" width="62" height="32" rx="4" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)" stroke-width="1.3"/>
-        <text x="83" y="140" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="17" font-weight="600">3</text>
-        <rect x="165" y="88" width="62" height="62" rx="4" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.4)" stroke-width="1.3"/>
-        <text x="196" y="124" text-anchor="middle" fill="rgba(255,255,255,.8)" font-size="15" font-weight="600">2</text>
-        <rect x="278" y="70" width="62" height="80" rx="4" fill="rgba(217,138,31,.22)" stroke="var(--amber)" stroke-width="1.5"/>
-        <text x="309" y="112" text-anchor="middle" fill="#F7EDD9" font-size="17" font-weight="700">1</text>
-        <circle cx="83" cy="100" r="9" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.3" stroke-dasharray="2 3"/>
-        <circle cx="196" cy="66" r="9" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.3" stroke-dasharray="2 3"/>
-        <circle cx="309" cy="48" r="10" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="2 3"/>
+      <svg viewBox="0 0 392 170" role="img" aria-label="朝日のアイコンと、3位から1位に向けてだんだん大きくなる3本の棒グラフ">
+        <title>朝日と、3位から1位へ育つ3本の棒グラフ</title>
+        <circle cx="60" cy="38" r="15" fill="var(--orange-wash)" stroke="var(--orange)" stroke-width="1.6"/>
+        <g stroke="var(--orange)" stroke-width="2" stroke-linecap="round">
+          <line x1="60" y1="12" x2="60" y2="4"/>
+          <line x1="60" y1="64" x2="60" y2="72"/>
+          <line x1="34" y1="38" x2="26" y2="38"/>
+          <line x1="86" y1="38" x2="94" y2="38"/>
+          <line x1="42" y1="20" x2="36" y2="14"/>
+          <line x1="78" y1="20" x2="84" y2="14"/>
+          <line x1="42" y1="56" x2="36" y2="62"/>
+          <line x1="78" y1="56" x2="84" y2="62"/>
+        </g>
+        <line x1="20" y1="150" x2="372" y2="150" stroke="var(--line)" stroke-width="2"/>
+        <rect x="140" y="110" width="60" height="40" rx="6" fill="var(--orange-wash)" stroke="var(--orange)" stroke-width="1.4"/>
+        <text x="170" y="98" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">3位</text>
+        <rect x="220" y="85" width="60" height="65" rx="6" fill="var(--orange-wash)" stroke="var(--orange)" stroke-width="1.4"/>
+        <text x="250" y="73" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">2位</text>
+        <rect x="300" y="58" width="60" height="92" rx="6" fill="var(--orange)"/>
+        <text x="330" y="46" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="700">1位</text>
       </svg>
     </div>
   </header>
@@ -331,12 +339,11 @@
   <!-- ══ はじめに ══ -->
   <section class="block reveal" id="intro">
     <span class="eyebrow">はじめに</span>
-    <h2 class="h-sec">がんばるか、<br>仕組みにまかせるか。</h2>
+    <h2 class="h-sec">働き方には、<br>2つのやり方があります。</h2>
     <p class="lead" style="margin-top:14px;">
-      がんばった<wbr>分だけ稼ぐ<wbr>働き方と、<br>
-      <span class="em">仕組みが働いてくれる働き方</span>が<wbr>あります。<br>
-      後者の方が、<br>
-      あとが<wbr>ラクになります。
+      自分の時間を<wbr>売る働き方は、<wbr>休むと<wbr>収入が止まります。<br>
+      <span class="em">仕組みをつくる働き方</span>は、<wbr>つくったものが残り、<wbr>あとの手間が<wbr>減っていきます。<br>
+      この3つは、<wbr>どれも後者です。
     </p>
 
     <div class="compare">
@@ -357,31 +364,31 @@
     </div>
 
     <div class="profit">
-      <div class="lbl">その差が、あとのラクさに変わる</div>
-      <div class="big">がんばるほど、疲れる。<br>仕組みは、疲れずに<wbr>育つ。</div>
+      <div class="lbl">仕組みをつくると、こう変わります</div>
+      <div class="big">休んでいる間も、<wbr>仕組みが<wbr>代わりに<wbr>働いてくれます。</div>
     </div>
 
     <div class="fig">
       <svg viewBox="0 0 392 210" role="img" aria-label="3つに共通するAIに任せる・仕組みを作る・ためていくの3つのルールの図">
         <title>3つに共通する3つのルール</title>
-        <rect x="4" y="10" width="124" height="188" rx="12" fill="var(--violet-wash)"/>
-        <circle cx="66" cy="58" r="24" fill="var(--white)" stroke="var(--violet)" stroke-width="1.8"/>
-        <path d="M56 58 L63 66 L78 46" fill="none" stroke="var(--violet)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="66" y="106" text-anchor="middle" fill="var(--violet-text)" font-size="17.5" font-weight="600">AIに任せる</text>
+        <rect x="4" y="10" width="124" height="188" rx="12" fill="var(--teal-wash)"/>
+        <circle cx="66" cy="58" r="24" fill="var(--white)" stroke="var(--teal)" stroke-width="1.8"/>
+        <path d="M56 58 L63 66 L78 46" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="66" y="106" text-anchor="middle" fill="var(--teal-text)" font-size="17.5" font-weight="600">AIに任せる</text>
         <text x="66" y="126" text-anchor="middle" fill="var(--ink-2)" font-size="15.5">考える所を一緒に</text>
 
-        <rect x="134" y="10" width="124" height="188" rx="12" fill="var(--amber-wash)"/>
-        <circle cx="196" cy="58" r="24" fill="var(--white)" stroke="var(--amber)" stroke-width="1.8"/>
-        <circle cx="196" cy="58" r="9" fill="none" stroke="var(--amber)" stroke-width="2.4"/>
-        <circle cx="196" cy="44" r="2.6" fill="var(--amber)"/><circle cx="208" cy="65" r="2.6" fill="var(--amber)"/><circle cx="184" cy="65" r="2.6" fill="var(--amber)"/>
-        <text x="196" y="106" text-anchor="middle" fill="var(--amber-text)" font-size="17.5" font-weight="600">仕組みを作る</text>
+        <rect x="134" y="10" width="124" height="188" rx="12" fill="var(--orange-wash)"/>
+        <circle cx="196" cy="58" r="24" fill="var(--white)" stroke="var(--orange)" stroke-width="1.8"/>
+        <circle cx="196" cy="58" r="9" fill="none" stroke="var(--orange)" stroke-width="2.4"/>
+        <circle cx="196" cy="44" r="2.6" fill="var(--orange)"/><circle cx="208" cy="65" r="2.6" fill="var(--orange)"/><circle cx="184" cy="65" r="2.6" fill="var(--orange)"/>
+        <text x="196" y="106" text-anchor="middle" fill="var(--orange-text)" font-size="17.5" font-weight="600">仕組みを作る</text>
         <text x="196" y="126" text-anchor="middle" fill="var(--ink-2)" font-size="15.5">同じやり方を使う</text>
 
-        <rect x="264" y="10" width="124" height="188" rx="12" fill="var(--violet-wash)"/>
-        <rect x="308" y="42" width="36" height="14" rx="3" fill="none" stroke="var(--violet)" stroke-width="2.4"/>
-        <rect x="308" y="60" width="36" height="14" rx="3" fill="none" stroke="var(--violet)" stroke-width="2.4"/>
-        <rect x="308" y="78" width="36" height="14" rx="3" fill="var(--violet)"/>
-        <text x="326" y="106" text-anchor="middle" fill="var(--violet-text)" font-size="17.5" font-weight="600">ためていく</text>
+        <rect x="264" y="10" width="124" height="188" rx="12" fill="var(--teal-wash)"/>
+        <rect x="308" y="42" width="36" height="14" rx="3" fill="none" stroke="var(--teal)" stroke-width="2.4"/>
+        <rect x="308" y="60" width="36" height="14" rx="3" fill="none" stroke="var(--teal)" stroke-width="2.4"/>
+        <rect x="308" y="78" width="36" height="14" rx="3" fill="var(--teal)"/>
+        <text x="326" y="106" text-anchor="middle" fill="var(--teal-text)" font-size="17.5" font-weight="600">ためていく</text>
         <text x="326" y="126" text-anchor="middle" fill="var(--ink-2)" font-size="15.5">作った物を残す</text>
       </svg>
     </div>
@@ -389,31 +396,30 @@
 
   <div class="divider"></div>
 
-  <!-- ══ TOP3発表の前に ══ -->
+  <!-- ══ 早見比較 ══ -->
   <section class="block reveal" id="overview">
-    <span class="eyebrow">TOP3発表の前に</span>
-    <h2 class="h-sec">その前に、<br>知っておきたいこと。</h2>
+    <span class="eyebrow">早見比較</span>
+    <h2 class="h-sec">3つの共通点と、<br>選び方。</h2>
     <p class="lead" style="margin-top:14px;">
-      3つとも、<br>
-      <span class="em">AIに<wbr>仕事を<wbr>手伝ってもらう副業</span>です。<br>
-      まずは全体を<wbr>見てみましょう。
+      3つとも、<wbr>AIに<wbr>手伝ってもらう副業です。<br>
+      ちがうのは、<wbr>「始めやすさ」と<wbr>「あとがラクになる度合い」です。<br>
+      下の表とマップで、<wbr>自分に合いそうなものを<wbr>探してみてください。
     </p>
 
     <div class="fig fig-frame">
-      <svg viewBox="0 0 392 200" role="img" aria-label="3位から1位への表彰台。名前はこのあと順番に発表される予告の図">
-        <title>3位・2位・1位の表彰台（名前はこのあと発表）</title>
+      <svg viewBox="0 0 392 200" role="img" aria-label="3位ChatGPT×Canva、2位note×Claude、1位Instagram×Manusの3つを高さで比べた図">
+        <title>3位・2位・1位の比較</title>
         <line x1="20" y1="168" x2="372" y2="168" stroke="var(--line)" stroke-width="2"/>
-        <rect x="42" y="112" width="88" height="56" rx="6" fill="var(--violet-wash)"/>
-        <text x="86" y="98" text-anchor="middle" fill="var(--violet-text)" font-size="15" font-weight="700">3位</text>
-        <rect x="152" y="82" width="88" height="86" rx="6" fill="var(--amber-wash)"/>
-        <text x="196" y="68" text-anchor="middle" fill="var(--amber-text)" font-size="15" font-weight="700">2位</text>
-        <rect x="262" y="46" width="88" height="122" rx="6" fill="var(--violet-wash)"/>
-        <text x="306" y="32" text-anchor="middle" fill="var(--violet-text)" font-size="16" font-weight="700">1位</text>
-        <path d="M86 130 q0 -10 10 -10 M196 100 q0 -10 10 -10 M306 64 q0 -10 10 -10" stroke="var(--amber)" stroke-width="0" fill="none"/>
-        <text x="86" y="146" text-anchor="middle" fill="var(--ink-2)" font-size="18">？</text>
-        <text x="196" y="126" text-anchor="middle" fill="var(--ink-2)" font-size="18">？</text>
-        <text x="306" y="102" text-anchor="middle" fill="var(--ink-2)" font-size="18">？</text>
-        <text x="196" y="190" text-anchor="middle" fill="var(--ink-2)" font-size="15.5">名前は、この先で発表します</text>
+        <rect x="42" y="112" width="88" height="56" rx="6" fill="var(--teal-wash)"/>
+        <text x="86" y="98" text-anchor="middle" fill="var(--teal-text)" font-size="15" font-weight="700">3位</text>
+        <text x="86" y="146" text-anchor="middle" fill="var(--teal-text)" font-size="15" font-weight="600">Canva</text>
+        <rect x="152" y="82" width="88" height="86" rx="6" fill="var(--orange-wash)"/>
+        <text x="196" y="68" text-anchor="middle" fill="var(--orange-text)" font-size="15" font-weight="700">2位</text>
+        <text x="196" y="126" text-anchor="middle" fill="var(--orange-text)" font-size="15" font-weight="600">note</text>
+        <rect x="262" y="46" width="88" height="122" rx="6" fill="var(--teal-wash)"/>
+        <text x="306" y="32" text-anchor="middle" fill="var(--teal-text)" font-size="16" font-weight="700">1位</text>
+        <text x="306" y="102" text-anchor="middle" fill="var(--teal-text)" font-size="15" font-weight="600">Manus</text>
+        <text x="196" y="190" text-anchor="middle" fill="var(--ink-2)" font-size="15.5">自動化パワーは、1位がいちばん大きい</text>
       </svg>
     </div>
 
@@ -426,19 +432,15 @@
         <text x="196" y="203" text-anchor="middle" fill="var(--ink-2)" font-size="15.5" font-weight="600">自動化パワー低い ↓</text>
         <text x="36" y="99" text-anchor="start" fill="var(--ink-2)" font-size="15" font-weight="600">← はじめにくい</text>
         <text x="356" y="99" text-anchor="end" fill="var(--ink-2)" font-size="15" font-weight="600">はじめやすい →</text>
-        <circle cx="282" cy="144" r="24" fill="var(--violet-wash)" stroke="var(--violet)" stroke-width="1.6"/>
-        <text x="282" y="149" text-anchor="middle" fill="var(--violet-text)" font-size="17" font-weight="700">3位</text>
-        <circle cx="196" cy="106" r="24" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
-        <text x="196" y="111" text-anchor="middle" fill="var(--amber-text)" font-size="17" font-weight="700">2位</text>
-        <circle cx="112" cy="62" r="24" fill="var(--violet-wash)" stroke="var(--violet)" stroke-width="1.6"/>
-        <text x="112" y="67" text-anchor="middle" fill="var(--violet-text)" font-size="17" font-weight="700">1位</text>
+        <circle cx="282" cy="144" r="24" fill="var(--teal-wash)" stroke="var(--teal)" stroke-width="1.6"/>
+        <text x="282" y="149" text-anchor="middle" fill="var(--teal-text)" font-size="17" font-weight="700">3位</text>
+        <circle cx="196" cy="106" r="24" fill="var(--orange-wash)" stroke="var(--orange)" stroke-width="1.6"/>
+        <text x="196" y="111" text-anchor="middle" fill="var(--orange-text)" font-size="17" font-weight="700">2位</text>
+        <circle cx="112" cy="62" r="24" fill="var(--teal-wash)" stroke="var(--teal)" stroke-width="1.6"/>
+        <text x="112" y="67" text-anchor="middle" fill="var(--teal-text)" font-size="17" font-weight="700">1位</text>
       </svg>
     </div>
 
-    <p class="fine" style="margin-top:14px;">
-      ※3位・2位・1位の名前は、<br>
-      　この先で<wbr>順番に発表します。
-    </p>
     <div class="table-wrap">
       <table class="compare-table">
         <thead><tr><th>項目</th><th>3位</th><th>2位</th><th>1位</th></tr></thead>
@@ -457,62 +459,62 @@
 
   <!-- ══ 第3位 ══ -->
   <section class="block reveal" id="no3">
-    <span class="eyebrow">カウントダウン発表 3位</span>
-    <div class="reveal-card">
-      <span class="rc-eyebrow">COUNTDOWN — 3</span>
-      <p class="rc-pause">第3位は——</p>
-      <div class="rc-figure">
-        <svg viewBox="0 0 260 150" role="img" aria-label="スポットライトが当たる巨大な数字の3">
-          <title>スポットライトの中の「3」</title>
-          <path d="M130 6 L70 130 L190 130 Z" fill="rgba(217,138,31,.16)"/>
-          <path d="M130 6 L96 130 L164 130 Z" fill="rgba(217,138,31,.24)"/>
-          <text x="130" y="112" text-anchor="middle" fill="#F7EDD9" font-size="80" font-weight="700">3</text>
+    <span class="eyebrow">第3位</span>
+    <div class="rank-card">
+      <span class="rank-label">第3位</span>
+      <div class="rank-figure">
+        <svg viewBox="0 0 260 130" role="img" aria-label="オレンジ色の数字3と、ChatGPTの緑の丸・Canvaのシアンから紫のグラデーションの丸">
+          <title>3位の数字と、ChatGPT・Canvaのアイコン</title>
+          <defs><linearGradient id="cv-no3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--canva-a)"/><stop offset="1" stop-color="var(--canva-b)"/></linearGradient></defs>
+          <text x="66" y="98" text-anchor="middle" fill="var(--ink)" font-size="78" font-weight="700">3</text>
+          <circle cx="172" cy="42" r="22" fill="var(--gpt)"/>
+          <circle cx="204" cy="82" r="22" fill="url(#cv-no3)"/>
         </svg>
       </div>
-      <p class="rc-name nowrap">AI×ChatGPT×Canva</p>
-      <p class="rc-sub">画像はんばい</p>
+      <p class="rank-name nowrap">ChatGPT × Canva</p>
+      <p class="rank-line">画像をつくって売る。<wbr>いちばん始めやすい。</p>
     </div>
 
     <div class="fig fig-frame">
       <svg viewBox="0 0 392 200" role="img" aria-label="売れる画像商品を並べたカタログのタイル図。SNS投稿テンプレ・資料テンプレ・サムネイル・壁紙カレンダーの4種">
         <title>作品カタログ：売れる画像商品の4タイプ</title>
-        <rect x="8" y="8" width="178" height="86" rx="10" fill="var(--violet-wash)"/>
-        <rect x="22" y="22" width="40" height="28" rx="4" fill="var(--white)" stroke="var(--violet)" stroke-width="1.4"/>
-        <path d="M28 44 L36 34 L44 40 L52 28" stroke="var(--violet)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="22" y="70" fill="var(--violet-text)" font-size="16.5" font-weight="600">SNS投稿</text>
+        <rect x="8" y="8" width="178" height="86" rx="10" fill="var(--teal-wash)"/>
+        <rect x="22" y="22" width="40" height="28" rx="4" fill="var(--white)" stroke="var(--teal)" stroke-width="1.4"/>
+        <path d="M28 44 L36 34 L44 40 L52 28" stroke="var(--teal)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="22" y="70" fill="var(--teal-text)" font-size="16.5" font-weight="600">SNS投稿</text>
         <text x="22" y="85" fill="var(--ink-2)" font-size="15">テンプレ</text>
-        <circle cx="170" cy="22" r="8" fill="var(--amber)"/>
-        <circle cx="170" cy="22" r="3" fill="var(--violet-deep)"/>
+        <circle cx="170" cy="22" r="8" fill="var(--orange)"/>
+        <circle cx="170" cy="22" r="3" fill="var(--orange-deep)"/>
 
-        <rect x="202" y="8" width="182" height="86" rx="10" fill="var(--amber-wash)"/>
-        <rect x="216" y="24" width="38" height="10" rx="2" fill="var(--white)" stroke="var(--amber)" stroke-width="1.4"/>
-        <rect x="216" y="38" width="26" height="10" rx="2" fill="var(--white)" stroke="var(--amber)" stroke-width="1.4"/>
-        <text x="216" y="70" fill="var(--amber-text)" font-size="16.5" font-weight="600">資料</text>
+        <rect x="202" y="8" width="182" height="86" rx="10" fill="var(--orange-wash)"/>
+        <rect x="216" y="24" width="38" height="10" rx="2" fill="var(--white)" stroke="var(--orange)" stroke-width="1.4"/>
+        <rect x="216" y="38" width="26" height="10" rx="2" fill="var(--white)" stroke="var(--orange)" stroke-width="1.4"/>
+        <text x="216" y="70" fill="var(--orange-text)" font-size="16.5" font-weight="600">資料</text>
         <text x="216" y="85" fill="var(--ink-2)" font-size="15">テンプレ</text>
-        <circle cx="366" cy="22" r="8" fill="var(--violet)"/>
+        <circle cx="366" cy="22" r="8" fill="var(--teal)"/>
         <circle cx="366" cy="22" r="3" fill="var(--white)"/>
 
-        <rect x="8" y="104" width="178" height="86" rx="10" fill="var(--amber-wash)"/>
-        <rect x="22" y="120" width="40" height="26" rx="5" fill="var(--white)" stroke="var(--amber)" stroke-width="1.4"/>
-        <path d="M36 126 L48 133 L36 140 Z" fill="var(--amber)"/>
-        <text x="22" y="164" fill="var(--amber-text)" font-size="16.5" font-weight="600">サムネイル</text>
+        <rect x="8" y="104" width="178" height="86" rx="10" fill="var(--orange-wash)"/>
+        <rect x="22" y="120" width="40" height="26" rx="5" fill="var(--white)" stroke="var(--orange)" stroke-width="1.4"/>
+        <path d="M36 126 L48 133 L36 140 Z" fill="var(--orange)"/>
+        <text x="22" y="164" fill="var(--orange-text)" font-size="16.5" font-weight="600">サムネイル</text>
         <text x="22" y="179" fill="var(--ink-2)" font-size="15">・バナー</text>
-        <circle cx="170" cy="118" r="8" fill="var(--violet)"/>
+        <circle cx="170" cy="118" r="8" fill="var(--teal)"/>
         <circle cx="170" cy="118" r="3" fill="var(--white)"/>
 
-        <rect x="202" y="104" width="182" height="86" rx="10" fill="var(--violet-wash)"/>
-        <rect x="216" y="120" width="10" height="10" rx="2" fill="var(--violet)"/><rect x="230" y="120" width="10" height="10" rx="2" fill="var(--violet)" opacity=".5"/>
-        <rect x="216" y="134" width="10" height="10" rx="2" fill="var(--violet)" opacity=".5"/><rect x="230" y="134" width="10" height="10" rx="2" fill="var(--violet)"/>
-        <text x="216" y="164" fill="var(--violet-text)" font-size="16.5" font-weight="600">壁紙・</text>
+        <rect x="202" y="104" width="182" height="86" rx="10" fill="var(--teal-wash)"/>
+        <rect x="216" y="120" width="10" height="10" rx="2" fill="var(--teal)"/><rect x="230" y="120" width="10" height="10" rx="2" fill="var(--teal)" opacity=".5"/>
+        <rect x="216" y="134" width="10" height="10" rx="2" fill="var(--teal)" opacity=".5"/><rect x="230" y="134" width="10" height="10" rx="2" fill="var(--teal)"/>
+        <text x="216" y="164" fill="var(--teal-text)" font-size="16.5" font-weight="600">壁紙・</text>
         <text x="216" y="179" fill="var(--ink-2)" font-size="15">カレンダー</text>
-        <circle cx="366" cy="118" r="8" fill="var(--amber)"/>
-        <circle cx="366" cy="118" r="3" fill="var(--violet-deep)"/>
+        <circle cx="366" cy="118" r="8" fill="var(--orange)"/>
+        <circle cx="366" cy="118" r="3" fill="var(--orange-deep)"/>
       </svg>
     </div>
 
     <p class="lead" style="margin-top:22px;">
-      <span class="em-amber">いちばん早く</span>形になります。<br>
-      ただし、<wbr>1つの<wbr>金額は<wbr>小さめです。
+      お金が<wbr>ほとんどかからず、<wbr>今日から<wbr>手を動かせます。<br>
+      そのかわり、<wbr>1つあたりの<wbr>金額は<wbr>小さめです。
     </p>
 
     <div class="compare">
@@ -535,15 +537,15 @@
     <div class="fig">
       <svg viewBox="0 0 392 90" role="img" aria-label="ChatGPTがアイデアを出し、Canvaが形にし、あなたが売り場に並べる、というつながりの図">
         <title>ChatGPT・Canva・売り場のつながり</title>
-        <defs><marker id="a-no3b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--violet)"/></marker></defs>
+        <defs><marker id="a-no3b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--teal)"/></marker></defs>
         <rect x="6" y="14" width="112" height="62" rx="10" fill="var(--white)" stroke="var(--line)" stroke-width="1.4"/>
-        <text x="62" y="50" text-anchor="middle" fill="var(--violet-text)" font-size="17" font-weight="600">ChatGPT</text>
-        <path d="M124 45 L150 45" stroke="var(--violet)" stroke-width="2" stroke-linecap="round" marker-end="url(#a-no3b)"/>
+        <text x="62" y="50" text-anchor="middle" fill="var(--teal-text)" font-size="17" font-weight="600">ChatGPT</text>
+        <path d="M124 45 L150 45" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" marker-end="url(#a-no3b)"/>
         <rect x="154" y="14" width="94" height="62" rx="10" fill="var(--white)" stroke="var(--line)" stroke-width="1.4"/>
-        <text x="201" y="50" text-anchor="middle" fill="var(--violet-text)" font-size="17" font-weight="600">Canva</text>
-        <path d="M254 45 L280 45" stroke="var(--violet)" stroke-width="2" stroke-linecap="round" marker-end="url(#a-no3b)"/>
-        <rect x="284" y="10" width="102" height="70" rx="10" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.4"/>
-        <text x="335" y="50" text-anchor="middle" fill="var(--amber-text)" font-size="17" font-weight="600">売り場</text>
+        <text x="201" y="50" text-anchor="middle" fill="var(--teal-text)" font-size="17" font-weight="600">Canva</text>
+        <path d="M254 45 L280 45" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" marker-end="url(#a-no3b)"/>
+        <rect x="284" y="10" width="102" height="70" rx="10" fill="var(--orange-wash)" stroke="var(--orange)" stroke-width="1.4"/>
+        <text x="335" y="50" text-anchor="middle" fill="var(--orange-text)" font-size="17" font-weight="600">売り場</text>
       </svg>
     </div>
 
@@ -588,9 +590,9 @@
     </details>
 
     <div class="notices">
-      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">センスは不要</div><div class="d">型を使うので、大じょうぶです。</div></div></div>
-      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t"><span class="nowrap">Canva</span>のルール</div><div class="d">商用利用の<wbr>範囲を<wbr>確認します。</div></div></div>
-      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">値段のつけ方</div><div class="d">はじめは、相場に合わせます。</div></div></div>
+      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">センスは不要</div><div class="d">型を使うので、大じょうぶです。</div></div></div>
+      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t"><span class="nowrap">Canva</span>のルール</div><div class="d">商用利用の<wbr>範囲を<wbr>確認します。</div></div></div>
+      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">値段のつけ方</div><div class="d">はじめは、相場に合わせます。</div></div></div>
     </div>
 
     <div class="tier">
@@ -609,11 +611,11 @@
     </div>
 
     <div class="recap">
-      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="nowrap">ChatGPT</span>を準備した</div></div>
-      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="nowrap">Canva</span>を準備した</div></div>
-      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>売る物を決めた</div></div>
-      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>売り場を決めた</div></div>
-      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>商用ルールを見た</div></div>
+      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="nowrap">ChatGPT</span>を準備した</div></div>
+      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="nowrap">Canva</span>を準備した</div></div>
+      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>売る物を決めた</div></div>
+      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>売り場を決めた</div></div>
+      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>商用ルールを見た</div></div>
     </div>
 
     <p class="fine" style="margin-top:16px;">※成果を保証するものではありません。<wbr>収益には<wbr>個人差があります。</p>
@@ -623,45 +625,40 @@
 
   <!-- ══ 第2位 ══ -->
   <section class="block reveal" id="no2">
-    <span class="eyebrow">カウントダウン発表 2位</span>
-    <div class="reveal-card reveal-card--silver">
-      <span class="rc-eyebrow">COUNTDOWN — 2</span>
-      <p class="rc-pause">会場が、静かになる。<br>第2位は——</p>
-      <div class="rc-drumroll"><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="rc-figure">
-        <svg viewBox="0 0 260 150" role="img" aria-label="スポットライトが当たる巨大な数字の2">
-          <title>スポットライトの中の「2」</title>
-          <path d="M130 4 L62 130 L198 130 Z" fill="rgba(217,138,31,.12)"/>
-          <path d="M130 4 L78 130 L182 130 Z" fill="rgba(217,138,31,.17)"/>
-          <path d="M130 4 L90 130 L170 130 Z" fill="rgba(217,138,31,.22)"/>
-          <path d="M130 4 L104 130 L156 130 Z" fill="rgba(217,138,31,.3)"/>
-          <circle cx="130" cy="66" r="58" fill="rgba(255,255,255,.05)"/>
-          <text x="130" y="114" text-anchor="middle" fill="#F7EDD9" font-size="86" font-weight="700">2</text>
+    <span class="eyebrow">第2位</span>
+    <div class="rank-card">
+      <span class="rank-label">第2位</span>
+      <div class="rank-figure">
+        <svg viewBox="0 0 260 130" role="img" aria-label="オレンジ色の数字2と、noteのミントの丸・Claudeのテラコッタの丸">
+          <title>2位の数字と、note・Claudeのアイコン</title>
+          <text x="66" y="98" text-anchor="middle" fill="var(--ink)" font-size="78" font-weight="700">2</text>
+          <circle cx="172" cy="42" r="22" fill="var(--note)"/>
+          <circle cx="204" cy="82" r="22" fill="var(--claude)"/>
         </svg>
       </div>
-      <p class="rc-name nowrap">AI×note</p>
-      <p class="rc-sub"><span class="nowrap">Claude Code</span> × note</p>
+      <p class="rank-name"><span class="nowrap">note</span> × <span class="nowrap">Claude Code</span></p>
+      <p class="rank-line">記事が残って、<wbr>あとから<wbr>読まれ続ける。</p>
     </div>
 
     <div class="fig fig-frame">
       <svg viewBox="0 0 392 210" role="img" aria-label="無料記事が1階、有料記事が2階になっている2階建ての建物の断面図">
         <title>2階建ての断面図：1階は無料記事、2階は有料記事</title>
-        <path d="M76 42 L196 8 L316 42 Z" fill="var(--violet-wash)" stroke="var(--line)" stroke-width="1.4"/>
-        <rect x="86" y="42" width="220" height="66" fill="var(--amber-wash)" stroke="var(--line)" stroke-width="1.4"/>
-        <text x="196" y="68" text-anchor="middle" fill="var(--amber-text)" font-size="17.5" font-weight="700">2F　有料記事</text>
+        <path d="M76 42 L196 8 L316 42 Z" fill="var(--teal-wash)" stroke="var(--line)" stroke-width="1.4"/>
+        <rect x="86" y="42" width="220" height="66" fill="var(--orange-wash)" stroke="var(--line)" stroke-width="1.4"/>
+        <text x="196" y="68" text-anchor="middle" fill="var(--orange-text)" font-size="17.5" font-weight="700">2F　有料記事</text>
         <text x="196" y="90" text-anchor="middle" fill="var(--ink-2)" font-size="15">収入になる</text>
         <rect x="86" y="108" width="220" height="70" fill="var(--white)" stroke="var(--line)" stroke-width="1.4"/>
-        <text x="196" y="134" text-anchor="middle" fill="var(--violet-text)" font-size="17.5" font-weight="700">1F　無料記事</text>
+        <text x="196" y="134" text-anchor="middle" fill="var(--teal-text)" font-size="17.5" font-weight="700">1F　無料記事</text>
         <text x="196" y="156" text-anchor="middle" fill="var(--ink-2)" font-size="15">読者を集める</text>
-        <rect x="180" y="164" width="32" height="14" fill="var(--violet-wash)" stroke="var(--violet)" stroke-width="1.2"/>
+        <rect x="180" y="164" width="32" height="14" fill="var(--teal-wash)" stroke="var(--teal)" stroke-width="1.2"/>
         <line x1="60" y1="178" x2="332" y2="178" stroke="var(--ink-2)" stroke-width="1.6"/>
         <text x="196" y="198" text-anchor="middle" fill="var(--ink-2)" font-size="15.5">2階建てで、読者と収入の両方を作る</text>
       </svg>
     </div>
 
     <p class="lead" style="margin-top:22px;">
-      書いた記事は消えません。<br>
-      <span class="em">あなたが寝ている間も働きます。</span>
+      書いた記事は<wbr>消えずに残り、<wbr>あとから<wbr>読まれます。<br>
+      <span class="em">文章はAIが手伝うので、<wbr>書くのが苦手でも<wbr>進められます。</span>
     </p>
 
     <div class="callout v">
@@ -673,15 +670,15 @@
       <svg viewBox="0 0 392 200" role="img" aria-label="時計の文字盤のように24時間、記事が働き続けることを示す図">
         <title>24時間タイムライン：あなたが寝ている間も記事が働く</title>
         <circle cx="196" cy="100" r="72" fill="var(--white)" stroke="var(--line)" stroke-width="1.6"/>
-        <path d="M196 28 A72 72 0 0 1 196 172 Z" fill="var(--amber-wash)"/>
-        <path d="M196 28 A72 72 0 0 0 196 172 Z" fill="var(--violet-wash)"/>
+        <path d="M196 28 A72 72 0 0 1 196 172 Z" fill="var(--orange-wash)"/>
+        <path d="M196 28 A72 72 0 0 0 196 172 Z" fill="var(--teal-wash)"/>
         <circle cx="196" cy="100" r="30" fill="var(--white)" stroke="var(--line)" stroke-width="1.4"/>
-        <text x="196" y="96" text-anchor="middle" fill="var(--violet-text)" font-size="16" font-weight="700">記事が</text>
-        <text x="196" y="111" text-anchor="middle" fill="var(--violet-text)" font-size="16" font-weight="700">働く</text>
-        <text x="155" y="62" text-anchor="middle" fill="var(--violet-text)" font-size="15" font-weight="600">夜は</text>
-        <text x="155" y="80" text-anchor="middle" fill="var(--violet-text)" font-size="15" font-weight="600">眠る</text>
-        <text x="233" y="121" text-anchor="middle" fill="var(--amber-text)" font-size="15" font-weight="600">昼も</text>
-        <text x="233" y="139" text-anchor="middle" fill="var(--amber-text)" font-size="15" font-weight="600">働く</text>
+        <text x="196" y="96" text-anchor="middle" fill="var(--teal-text)" font-size="16" font-weight="700">記事が</text>
+        <text x="196" y="111" text-anchor="middle" fill="var(--teal-text)" font-size="16" font-weight="700">働く</text>
+        <text x="155" y="62" text-anchor="middle" fill="var(--teal-text)" font-size="15" font-weight="600">夜は</text>
+        <text x="155" y="80" text-anchor="middle" fill="var(--teal-text)" font-size="15" font-weight="600">眠る</text>
+        <text x="233" y="121" text-anchor="middle" fill="var(--orange-text)" font-size="15" font-weight="600">昼も</text>
+        <text x="233" y="139" text-anchor="middle" fill="var(--orange-text)" font-size="15" font-weight="600">働く</text>
         <text x="196" y="192" text-anchor="middle" fill="var(--ink-2)" font-size="15.5">24時間、記事が働き続けます</text>
       </svg>
     </div>
@@ -707,23 +704,23 @@
     </details>
 
     <div class="notices">
-      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">コピペはNG</div><div class="d">自分の体験を<wbr>混ぜてください。</div></div></div>
-      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">noteのルール</div><div class="d">規約を守って<wbr>投稿します。</div></div></div>
-      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">まずは無料記事</div><div class="d">無料記事から、<wbr>はじめます。</div></div></div>
+      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">コピペはNG</div><div class="d">自分の体験を<wbr>混ぜてください。</div></div></div>
+      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">noteのルール</div><div class="d">規約を守って<wbr>投稿します。</div></div></div>
+      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">まずは無料記事</div><div class="d">無料記事から、<wbr>はじめます。</div></div></div>
     </div>
 
     <div class="money-flow">
-      <div class="mf"><div class="mf-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="var(--violet)" stroke-width="1.8"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5" stroke="var(--violet)" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><div class="mf-t">読者が増える</div><div class="mf-d">無料記事を読んだ人が、<wbr>あなたの読者になります。</div></div></div>
-      <div class="mf"><div class="mf-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-9.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 7 3.4C19 15.6 12 20 12 20z" stroke="var(--violet)" stroke-width="1.8" stroke-linejoin="round"/></svg></div><div><div class="mf-t">信頼が育つ</div><div class="mf-d">積み重なった記事が、<wbr>あなたの実績になります。</div></div></div>
-      <div class="mf"><div class="mf-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="var(--amber)" stroke-width="1.8"/><path d="M9 7.5 L12 12.5 L15 7.5 M12 12.5 V16.5 M9.3 13.3 H14.7 M9.3 15 H14.7" stroke="var(--amber-text)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="mf-t">収入になる</div><div class="mf-d">有料記事や<wbr>メンバーシップが、<wbr>収入に変わります。</div></div></div>
+      <div class="mf"><div class="mf-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="var(--teal)" stroke-width="1.8"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><div class="mf-t">読者が増える</div><div class="mf-d">無料記事を読んだ人が、<wbr>あなたの読者になります。</div></div></div>
+      <div class="mf"><div class="mf-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-9.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 7 3.4C19 15.6 12 20 12 20z" stroke="var(--teal)" stroke-width="1.8" stroke-linejoin="round"/></svg></div><div><div class="mf-t">信頼が育つ</div><div class="mf-d">積み重なった記事が、<wbr>あなたの実績になります。</div></div></div>
+      <div class="mf"><div class="mf-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="var(--orange)" stroke-width="1.8"/><path d="M9 7.5 L12 12.5 L15 7.5 M12 12.5 V16.5 M9.3 13.3 H14.7 M9.3 15 H14.7" stroke="var(--orange-text)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="mf-t">収入になる</div><div class="mf-d">有料記事や<wbr>メンバーシップが、<wbr>収入に変わります。</div></div></div>
     </div>
 
     <div class="recap">
-      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>noteを準備した</div></div>
-      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="nowrap">Claude Code</span>を準備した</div></div>
-      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>書くテーマを決めた</div></div>
-      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>体験を用意した</div></div>
-      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>公開ルールを見た</div></div>
+      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>noteを準備した</div></div>
+      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="nowrap">Claude Code</span>を準備した</div></div>
+      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>書くテーマを決めた</div></div>
+      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>体験を用意した</div></div>
+      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>公開ルールを見た</div></div>
     </div>
 
     <p class="fine" style="margin-top:16px;">※成果を保証するものではありません。<wbr>収益には<wbr>個人差があります。</p>
@@ -733,68 +730,62 @@
 
   <!-- ══ 第1位 ══ -->
   <section class="block reveal" id="no1">
-    <span class="eyebrow">カウントダウン発表 1位</span>
-    <div class="reveal-card reveal-card--gold">
-      <span class="rc-eyebrow">COUNTDOWN — 1</span>
-      <p class="rc-pause">会場が、静まりかえる。<br>ドラムロールが鳴る。<br>そして、第1位は——</p>
-      <div class="rc-figure">
-        <svg viewBox="0 0 260 160" role="img" aria-label="紙吹雪の中、スポットライトが当たる巨大な数字の1">
-          <title>紙吹雪とスポットライトの中の「1」</title>
-          <path d="M130 2 L20 140 L240 140 Z" fill="rgba(217,138,31,.1)"/>
-          <path d="M130 2 L38 140 L222 140 Z" fill="rgba(217,138,31,.15)"/>
-          <path d="M130 2 L56 140 L204 140 Z" fill="rgba(217,138,31,.2)"/>
-          <path d="M130 2 L70 140 L190 140 Z" fill="rgba(217,138,31,.25)"/>
-          <path d="M130 2 L82 140 L178 140 Z" fill="rgba(217,138,31,.3)"/>
-          <path d="M130 2 L96 140 L164 140 Z" fill="rgba(217,138,31,.38)"/>
-          <circle cx="130" cy="60" r="66" fill="rgba(255,255,255,.06)"/>
-          <circle cx="40" cy="30" r="3.4" fill="var(--amber)"/>
-          <circle cx="222" cy="26" r="3" fill="rgba(255,255,255,.7)"/>
-          <circle cx="60" cy="70" r="2.6" fill="rgba(255,255,255,.6)"/>
-          <circle cx="204" cy="76" r="3.4" fill="var(--amber)"/>
-          <circle cx="24" cy="96" r="2.6" fill="var(--amber)"/>
-          <circle cx="236" cy="100" r="2.6" fill="rgba(255,255,255,.6)"/>
-          <rect x="30" y="14" width="5" height="5" fill="var(--amber)" transform="rotate(20 32 16)"/>
-          <rect x="228" y="60" width="5" height="5" fill="rgba(255,255,255,.7)" transform="rotate(-15 230 62)"/>
-          <text x="130" y="122" text-anchor="middle" fill="#F7EDD9" font-size="98" font-weight="700">1</text>
+    <span class="eyebrow">第1位</span>
+    <div class="rank-card rank-card--top">
+      <span class="rank-label">第1位</span>
+      <div class="rank-figure">
+        <svg viewBox="0 0 260 140" role="img" aria-label="インスタグラムのオレンジからマゼンタ、紫、青へのグラデーションの数字1と、モノクロのManusのアイコン">
+          <title>1位の数字と、Instagram・Manusのアイコン</title>
+          <defs>
+            <linearGradient id="ig-no1" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="var(--ig-1)"/>
+              <stop offset=".35" stop-color="var(--ig-2)"/>
+              <stop offset=".7" stop-color="var(--ig-3)"/>
+              <stop offset="1" stop-color="var(--ig-4)"/>
+            </linearGradient>
+          </defs>
+          <text x="66" y="103" text-anchor="middle" fill="url(#ig-no1)" stroke="var(--ink)" stroke-width="1.3" paint-order="stroke" font-size="86" font-weight="700">1</text>
+          <rect x="164" y="32" width="52" height="52" rx="14" fill="var(--manus)"/>
+          <circle cx="190" cy="58" r="10" fill="none" stroke="var(--manus-2)" stroke-width="2.4"/>
+          <circle cx="190" cy="58" r="3" fill="var(--manus-2)"/>
         </svg>
       </div>
-      <p class="rc-name nowrap">Instagram×Manus AI</p>
-      <p class="rc-sub">自動化パワー、最大。</p>
+      <p class="rank-name nowrap">Instagram × Manus AI</p>
+      <p class="rank-line">投稿のあとの作業を、<wbr>AIにまるごと<wbr>任せられる。</p>
     </div>
 
     <div class="fig fig-frame">
       <svg viewBox="0 0 392 300" role="img" aria-label="投稿とManusの分析が中心の歯車を軸にぐるぐる回り続ける、大きな循環エンジン図">
         <title>回り続けるエンジン：投稿→Manusが分析→次が伸びる、のループ</title>
-        <defs><marker id="a-no1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--violet)"/></marker></defs>
-        <g fill="none" stroke="var(--violet)" stroke-width="3">
+        <defs><marker id="a-no1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--teal)"/></marker></defs>
+        <g fill="none" stroke="var(--teal)" stroke-width="3">
           <path d="M246 66 C 288 92 312 140 318 196" marker-end="url(#a-no1)"/>
           <path d="M251 244 C 205 262 175 262 141 246" marker-end="url(#a-no1)"/>
           <path d="M78 198 C 88 142 112 94 148 68" marker-end="url(#a-no1)"/>
         </g>
-        <circle cx="196" cy="150" r="34" fill="var(--violet-wash)" stroke="var(--violet)" stroke-width="1.6"/>
-        <g stroke="var(--violet)" stroke-width="3" stroke-linecap="round">
+        <circle cx="196" cy="150" r="34" fill="var(--teal-wash)" stroke="var(--teal)" stroke-width="1.6"/>
+        <g stroke="var(--teal)" stroke-width="3" stroke-linecap="round">
           <path d="M196 122 a28 28 0 0 1 24 14" fill="none"/>
         </g>
-        <path d="M214 132 L222 134 L216 141 Z" fill="var(--violet)"/>
-        <text x="196" y="155" text-anchor="middle" fill="var(--violet-text)" font-size="15" font-weight="700">ぐるぐる</text>
+        <path d="M214 132 L222 134 L216 141 Z" fill="var(--teal)"/>
+        <text x="196" y="155" text-anchor="middle" fill="var(--teal-text)" font-size="15" font-weight="700">ぐるぐる</text>
 
         <rect x="131" y="14" width="130" height="58" rx="12" fill="var(--white)" stroke="var(--line)" stroke-width="1.4"/>
         <text x="196" y="49" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="600">①投稿する</text>
 
-        <rect x="253" y="198" width="132" height="72" rx="12" fill="var(--violet-wash)"/>
-        <text x="319" y="228" text-anchor="middle" fill="var(--violet-text)" font-size="16.5" font-weight="600">②Manusが</text>
+        <rect x="253" y="198" width="132" height="72" rx="12" fill="var(--teal-wash)"/>
+        <text x="319" y="228" text-anchor="middle" fill="var(--teal-text)" font-size="16.5" font-weight="600">②Manusが</text>
         <text x="319" y="248" text-anchor="middle" fill="var(--ink-2)" font-size="15">分析とネタ出し</text>
 
-        <rect x="7" y="198" width="130" height="72" rx="12" fill="var(--amber-wash)"/>
-        <text x="72" y="228" text-anchor="middle" fill="var(--amber-text)" font-size="16.5" font-weight="600">③次の投稿が</text>
+        <rect x="7" y="198" width="130" height="72" rx="12" fill="var(--orange-wash)"/>
+        <text x="72" y="228" text-anchor="middle" fill="var(--orange-text)" font-size="16.5" font-weight="600">③次の投稿が</text>
         <text x="72" y="248" text-anchor="middle" fill="var(--ink-2)" font-size="15">もっと伸びる</text>
       </svg>
     </div>
 
     <p class="lead" style="margin-top:22px;">
-      投稿のあとの<wbr>大変な作業を、<br>
-      AIに任せられます。<br>
-      <span class="em-amber">自動化パワーが<wbr>3つで<wbr>一番です。</span>
+      いちばん大変な<wbr>「投稿したあとの<wbr>分析やネタ探し」を、<wbr>AIに任せられます。<br>
+      <span class="em-orange">続けるほど<wbr>ラクになるので、<wbr>1位にしました。</span>
     </p>
 
     <div class="callout v">
@@ -807,10 +798,10 @@
         <title>あなたからManusへ、仕事を任せる</title>
         <rect x="8" y="10" width="120" height="50" rx="10" fill="var(--white)" stroke="var(--line)" stroke-width="1.4"/>
         <text x="68" y="40" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="600">あなた</text>
-        <path d="M134 35 L258 35" stroke="var(--amber)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 9"/>
-        <path d="M250 27 L260 35 L250 43" fill="none" stroke="var(--amber)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="264" y="10" width="120" height="50" rx="10" fill="var(--violet-wash)" stroke="var(--violet)" stroke-width="1.4"/>
-        <text x="324" y="40" text-anchor="middle" fill="var(--violet-text)" font-size="17" font-weight="600">Manus</text>
+        <path d="M134 35 L258 35" stroke="var(--orange)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 9"/>
+        <path d="M250 27 L260 35 L250 43" fill="none" stroke="var(--orange)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="264" y="10" width="120" height="50" rx="10" fill="var(--teal-wash)" stroke="var(--teal)" stroke-width="1.4"/>
+        <text x="324" y="40" text-anchor="middle" fill="var(--teal-text)" font-size="17" font-weight="600">Manus</text>
       </svg>
     </div>
 
@@ -864,36 +855,36 @@
     <div class="fig">
       <svg viewBox="0 0 392 190" role="img" aria-label="紹介・自分の商品・お仕事依頼の3つの入り口から収入に集まる図">
         <title>お金が入る3つの入り口</title>
-        <circle cx="300" cy="95" r="46" fill="var(--amber)"/>
-        <text x="300" y="100" text-anchor="middle" fill="#2E2354" font-size="15" font-weight="700">収入</text>
+        <circle cx="300" cy="95" r="46" fill="var(--orange)"/>
+        <text x="300" y="100" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">収入</text>
         <rect x="16" y="18" width="128" height="44" rx="9" fill="var(--white)" stroke="var(--line)" stroke-width="1.4"/>
         <text x="80" y="44" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="600">紹介</text>
         <rect x="16" y="73" width="128" height="44" rx="9" fill="var(--white)" stroke="var(--line)" stroke-width="1.4"/>
         <text x="80" y="99" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="600">自分の商品</text>
         <rect x="16" y="128" width="128" height="44" rx="9" fill="var(--white)" stroke="var(--line)" stroke-width="1.4"/>
         <text x="80" y="154" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="600">お仕事依頼</text>
-        <path d="M144 40 L256 78" stroke="var(--violet)" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M144 95 L254 95" stroke="var(--violet)" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M144 150 L256 112" stroke="var(--violet)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M144 40 L256 78" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M144 95 L254 95" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M144 150 L256 112" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round"/>
       </svg>
     </div>
 
     <div class="notices">
-      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">投稿の自動化はNG</div><div class="d"><span class="nowrap">Instagram</span>の<wbr>ルール違反に<wbr>なります。</div></div></div>
-      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">最初は数字が少ない</div><div class="d">みんな、最初はそうです。</div></div></div>
-      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">数字は週1回だけ見る</div><div class="d">見すぎなくて、大丈夫です。</div></div></div>
+      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">投稿の自動化はNG</div><div class="d"><span class="nowrap">Instagram</span>の<wbr>ルール違反に<wbr>なります。</div></div></div>
+      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">最初は数字が少ない</div><div class="d">みんな、最初はそうです。</div></div></div>
+      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">数字は週1回だけ見る</div><div class="d">見すぎなくて、大丈夫です。</div></div></div>
     </div>
 
     <div class="recap">
-      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="nowrap">Instagram</span>を準備した</div></div>
-      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="nowrap">Manus</span>を確認した</div></div>
-      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>発信テーマを決めた</div></div>
-      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>最初の投稿を作った</div></div>
-      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--amber-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>自動化しない事を確認した</div></div>
+      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="nowrap">Instagram</span>を準備した</div></div>
+      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="nowrap">Manus</span>を確認した</div></div>
+      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>発信テーマを決めた</div></div>
+      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>最初の投稿を作った</div></div>
+      <div class="recap-i"><div class="ck"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="var(--orange-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>自動化しない事を確認した</div></div>
     </div>
 
     <p class="lead" style="margin-top:20px;">
-      3つの発表が、<wbr>終わりました。<span class="em">次は、あなたに合う<wbr>1つ</span>を<wbr>見つけましょう。
+      これで3つの<wbr>紹介が終わりました。<span class="em">次は、あなたに合う<wbr>1つ</span>を<wbr>見つけましょう。
     </p>
 
     <p class="fine" style="margin-top:12px;">※成果を保証するものではありません。<wbr>収益には<wbr>個人差があります。</p>
@@ -906,42 +897,42 @@
     <span class="eyebrow">あなたはどれから?</span>
     <h2 class="h-sec">2つの質問で、<br>はじめの一歩がわかる。</h2>
     <p class="lead" style="margin-top:14px;">
-      むずかしく考えなくて<span class="em-amber">大丈夫</span>。<br>
+      むずかしく考えなくて<span class="em-orange">大丈夫</span>。<br>
       直感で答えてください。
     </p>
 
     <div class="fig fig-frame">
       <svg viewBox="0 0 392 210" role="img" aria-label="2つの質問で3位1位2位のどれかに着地する診断チャート">
         <title>2つの質問で3つに分かれる図</title>
-        <defs><marker id="a-wh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--violet)"/></marker></defs>
+        <defs><marker id="a-wh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--teal)"/></marker></defs>
         <rect x="126" y="10" width="140" height="40" rx="10" fill="var(--white)" stroke="var(--line)" stroke-width="1.4"/>
         <text x="196" y="34" text-anchor="middle" fill="var(--ink)" font-size="16.5" font-weight="600">今日から作りたい？</text>
-        <path d="M156 50 C 120 62 92 72 76 80" fill="none" stroke="var(--violet)" stroke-width="1.8" stroke-linecap="round" marker-end="url(#a-wh)"/>
+        <path d="M156 50 C 120 62 92 72 76 80" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" marker-end="url(#a-wh)"/>
         <text x="112" y="62" fill="var(--ink-2)" font-size="15">Yes</text>
-        <path d="M236 50 C 268 62 288 68 302 76" fill="none" stroke="var(--violet)" stroke-width="1.8" stroke-linecap="round" marker-end="url(#a-wh)"/>
+        <path d="M236 50 C 268 62 288 68 302 76" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" marker-end="url(#a-wh)"/>
         <text x="262" y="62" fill="var(--ink-2)" font-size="15">No</text>
-        <circle cx="60" cy="98" r="24" fill="var(--violet-wash)" stroke="var(--violet)" stroke-width="1.4"/>
-        <text x="60" y="94" text-anchor="middle" fill="var(--violet-text)" font-size="16" font-weight="700">3位</text>
+        <circle cx="60" cy="98" r="24" fill="var(--teal-wash)" stroke="var(--teal)" stroke-width="1.4"/>
+        <text x="60" y="94" text-anchor="middle" fill="var(--teal-text)" font-size="16" font-weight="700">3位</text>
         <text x="60" y="108" text-anchor="middle" fill="var(--ink-2)" font-size="15">Canva</text>
         <rect x="256" y="76" width="140" height="40" rx="10" fill="var(--white)" stroke="var(--line)" stroke-width="1.4"/>
         <text x="326" y="100" text-anchor="middle" fill="var(--ink)" font-size="16.5" font-weight="600">発信を続けたい？</text>
-        <path d="M290 116 C 264 140 250 158 240 172" fill="none" stroke="var(--violet)" stroke-width="1.8" stroke-linecap="round" marker-end="url(#a-wh)"/>
+        <path d="M290 116 C 264 140 250 158 240 172" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" marker-end="url(#a-wh)"/>
         <text x="270" y="142" fill="var(--ink-2)" font-size="15">Yes</text>
-        <path d="M362 116 C 358 140 356 158 352 172" fill="none" stroke="var(--violet)" stroke-width="1.8" stroke-linecap="round" marker-end="url(#a-wh)"/>
+        <path d="M362 116 C 358 140 356 158 352 172" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" marker-end="url(#a-wh)"/>
         <text x="368" y="142" fill="var(--ink-2)" font-size="15">No</text>
-        <circle cx="222" cy="190" r="24" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.4"/>
-        <text x="222" y="186" text-anchor="middle" fill="var(--amber-text)" font-size="16" font-weight="700">1位</text>
+        <circle cx="222" cy="190" r="24" fill="var(--orange-wash)" stroke="var(--orange)" stroke-width="1.4"/>
+        <text x="222" y="186" text-anchor="middle" fill="var(--orange-text)" font-size="16" font-weight="700">1位</text>
         <text x="222" y="200" text-anchor="middle" fill="var(--ink-2)" font-size="15">Manus</text>
-        <circle cx="352" cy="196" r="24" fill="var(--violet-wash)" stroke="var(--violet)" stroke-width="1.4"/>
-        <text x="352" y="192" text-anchor="middle" fill="var(--violet-text)" font-size="16" font-weight="700">2位</text>
+        <circle cx="352" cy="196" r="24" fill="var(--teal-wash)" stroke="var(--teal)" stroke-width="1.4"/>
+        <text x="352" y="192" text-anchor="middle" fill="var(--teal-text)" font-size="16" font-weight="700">2位</text>
         <text x="352" y="206" text-anchor="middle" fill="var(--ink-2)" font-size="15">note</text>
       </svg>
     </div>
 
     <div class="notices">
-      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--violet-text)" stroke-width="1.8"/></svg></div><div><div class="t">3位に着地</div><div class="d">Canvaから、<wbr>形にしましょう。</div></div></div>
-      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--violet-text)" stroke-width="1.8"/></svg></div><div><div class="t">1位に着地</div><div class="d">Manusで、<wbr>発信を育てましょう。</div></div></div>
-      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--violet-text)" stroke-width="1.8"/></svg></div><div><div class="t">2位に着地</div><div class="d">noteで、<wbr>じっくり書きましょう。</div></div></div>
+      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--teal-text)" stroke-width="1.8"/></svg></div><div><div class="t">3位に着地</div><div class="d">Canvaから、<wbr>形にしましょう。</div></div></div>
+      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--teal-text)" stroke-width="1.8"/></svg></div><div><div class="t">1位に着地</div><div class="d">Manusで、<wbr>発信を育てましょう。</div></div></div>
+      <div class="notice"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--teal-text)" stroke-width="1.8"/></svg></div><div><div class="t">2位に着地</div><div class="d">noteで、<wbr>じっくり書きましょう。</div></div></div>
     </div>
   </section>
 
@@ -959,29 +950,29 @@
       <svg viewBox="0 0 392 130" role="img" aria-label="3位から2位1位へと育てる一本道の図">
         <title>3つを育てる順番</title>
         <line x1="46" y1="80" x2="346" y2="80" stroke="var(--line)" stroke-width="2"/>
-        <circle cx="70" cy="80" r="22" fill="var(--violet-wash)" stroke="var(--violet)" stroke-width="1.6"/>
-        <text x="70" y="85" text-anchor="middle" fill="var(--violet-text)" font-size="17" font-weight="700">3位</text>
-        <circle cx="196" cy="80" r="22" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
-        <text x="196" y="85" text-anchor="middle" fill="var(--amber-text)" font-size="17" font-weight="700">2位</text>
-        <circle cx="322" cy="80" r="24" fill="var(--amber)"/>
-        <text x="322" y="86" text-anchor="middle" fill="#2E2354" font-size="18" font-weight="700">1位</text>
+        <circle cx="70" cy="80" r="22" fill="var(--teal-wash)" stroke="var(--teal)" stroke-width="1.6"/>
+        <text x="70" y="85" text-anchor="middle" fill="var(--teal-text)" font-size="17" font-weight="700">3位</text>
+        <circle cx="196" cy="80" r="22" fill="var(--orange-wash)" stroke="var(--orange)" stroke-width="1.6"/>
+        <text x="196" y="85" text-anchor="middle" fill="var(--orange-text)" font-size="17" font-weight="700">2位</text>
+        <circle cx="322" cy="80" r="24" fill="var(--orange)"/>
+        <text x="322" y="86" text-anchor="middle" fill="var(--ink)" font-size="18" font-weight="700">1位</text>
       </svg>
     </div>
 
     <div class="flow">
       <div class="flow-item">
         <div class="flow-dot">3位</div>
-        <div class="flow-title">まず1つ、形にする</div>
+        <div class="flow-title">小さく<wbr>1つ、<wbr>売ってみる</div>
         <div class="flow-note">小さな自信が<wbr>生まれます。<wbr>ここが<wbr>出発点です。</div>
       </div>
       <div class="flow-item">
         <div class="flow-dot">2位</div>
-        <div class="flow-title">書く力で、仲間を増やす</div>
+        <div class="flow-title">読まれる記事が、<wbr>たまっていく</div>
         <div class="flow-note">記事がたまり、<wbr>読者との<wbr>信頼が育ちます。</div>
       </div>
       <div class="flow-item">
-        <div class="flow-dot" style="border-color:var(--amber);background:var(--amber-wash);color:var(--amber-text);">1位</div>
-        <div class="flow-title" style="color:var(--amber-text);">発信を任せて、育てる</div>
+        <div class="flow-dot" style="border-color:var(--orange);background:var(--orange-wash);color:var(--orange-text);">1位</div>
+        <div class="flow-title" style="color:var(--orange-text);">毎日の手間を、<wbr>AIに預ける</div>
         <div class="flow-note">自動化パワーが、<wbr>3つで<wbr>一番大きくなります。</div>
       </div>
     </div>
@@ -1042,14 +1033,13 @@
   <!-- ══ CTA ══ -->
   <section class="cta">
     <span class="eyebrow">無料特典</span>
-    <h2>3つとも、<br>今日から動き出せる。</h2>
+    <h2>もっと深く<wbr>学びたい人へ</h2>
     <p>
-      もっと詳しく<wbr>知りたい方には、<br>
-      公式LINEで<wbr>お届けしています。<br>
-      次の一歩を、そこで<wbr>見つけてください。
+      AIで収入を<wbr>つくるときに<wbr>いちばん大事なのは、<wbr>自分が動く時間を<wbr>増やさないことです。<br>
+      仕組みのつくり方や、<wbr>最新のツールの使い方は、<wbr>LINEでお送りしています。
     </p>
     <a class="cta-btn" href="https://sub.aione.co.jp/line/open/MkR1IT8qt5S4?mtid=GMj7VAALUGmO" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c-5 0-9 3.2-9 7.1 0 3.5 3.2 6.4 7.5 7 .3 0 .7.2.8.5.1.3 0 .7 0 1l-.2 1.2c-.1.4.3.7.7.5 2.9-1.3 7-4.3 8.6-6.9.9-1.3 1.6-2.7 1.6-4.3 0-3.9-4-7.1-9-7.1z" fill="#2E2354"/></svg>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c-5 0-9 3.2-9 7.1 0 3.5 3.2 6.4 7.5 7 .3 0 .7.2.8.5.1.3 0 .7 0 1l-.2 1.2c-.1.4.3.7.7.5 2.9-1.3 7-4.3 8.6-6.9.9-1.3 1.6-2.7 1.6-4.3 0-3.9-4-7.1-9-7.1z" fill="var(--ink)"/></svg>
       LINEで受け取る
     </a>
     <p class="cta-fine">登録は無料です。<wbr>いつでも解除できます。</p>
